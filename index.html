@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Аналитика · Дашборд</title>
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffdceb'/%3E%3Cstop offset='0.45' stop-color='%23f9b3ce'/%3E%3Cstop offset='1' stop-color='%23ee7fae'/%3E%3C/linearGradient%3E%3CradialGradient id='s' cx='0.5' cy='0.5' r='0.5'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0.9'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(32 43) scale(1.6)'%3E%3Cellipse rx='12' ry='10' fill='url(%23g)'/%3E%3Ccircle cx='-12' cy='-12' r='5.6' fill='url(%23g)'/%3E%3Ccircle cx='-4.2' cy='-18' r='5.6' fill='url(%23g)'/%3E%3Ccircle cx='4.2' cy='-18' r='5.6' fill='url(%23g)'/%3E%3Ccircle cx='12' cy='-12' r='5.6' fill='url(%23g)'/%3E%3Cellipse cx='-4' cy='-3.5' rx='7' ry='4.6' fill='url(%23s)'/%3E%3Ccircle cx='-12' cy='-14' r='3' fill='url(%23s)'/%3E%3Ccircle cx='-4.2' cy='-20' r='3' fill='url(%23s)'/%3E%3Ccircle cx='4.2' cy='-20' r='3' fill='url(%23s)'/%3E%3Ccircle cx='12' cy='-14' r='3' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#f8bbd0">
+<meta name="application-name" content="Аналитика ОП">
+<meta name="apple-mobile-web-app-title" content="Аналитика ОП">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <style>
@@ -420,6 +424,12 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 
 .chevron { transition: transform 0.3s; font-size: 11px; font-weight: 900; color: var(--text-tertiary); }
 
+/* Проверка соответствия файла слоту в «Доходимости» */
+.slot-warn { margin-left: auto; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.slot-warn.ok { background: var(--green-light); color: #157a3c; }
+.slot-warn.bad { background: var(--red-light); color: var(--red); }
+.slot-warn.hidden { display: none; }
+
 @media (max-width: 780px) {
     .header { padding: 0 12px; gap: 10px; height: 60px; }
     .header-title { font-size: 16px; }
@@ -500,6 +510,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
             <span class="toolbar-label">Лист:</span>
             <select class="sheet-select" id="sheetSelectShifts"></select>
             <button class="export-main-btn" id="exportShiftsBtn" style="margin-left:auto">📊 Экспорт Excel</button>
+            <button class="export-main-btn" id="exportShiftsCsvBtn">📄 CSV</button>
         </div>
         
         <div class="stats-bar fx-reveal" id="statsBarShifts" style="display:none">
@@ -550,6 +561,12 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 <span class="file-loaded-dot"></span>
                 <span id="fileLoadedNameDeals"></span>
             </div>
+        </div>
+        
+        <div class="toolbar fx-reveal" id="dealsToolbar" style="display:none">
+            <span class="toolbar-label" id="dealsToolbarInfo"></span>
+            <button class="export-main-btn" id="exportDealsBtn" style="margin-left:auto">📊 Экспорт Excel</button>
+            <button class="export-main-btn" id="exportDealsCsvBtn">📄 CSV</button>
         </div>
         
         <div class="filter-panel fx-reveal" id="dealsFilterPanel" style="display:none">
@@ -629,6 +646,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 <span>по</span><input type="date" id="mktDateTo">
                 <button class="btn-ghost" id="mktDateReset" title="Сбросить фильтр дат">Весь файл</button>
                 <button class="export-main-btn" id="exportMarketingBtn" style="margin-left:auto">📊 Скачать Excel</button>
+                <button class="export-main-btn" id="exportMarketingCsvBtn">📄 CSV</button>
             </div>
             <div>
                 <div class="log-text" style="margin-bottom:6px">Список проверяемых меток (каждая с новой строки):</div>
@@ -704,7 +722,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                     </div>
                 </label>
                 <div class="file-loaded" id="flBarLeads" style="display:none">
-                    <span class="file-loaded-dot"></span><span id="flNameLeads"></span>
+                    <span class="file-loaded-dot"></span><span id="flNameLeads"></span><span class="slot-warn hidden" id="flWarnLeads"></span>
                 </div>
             </div>
             
@@ -718,7 +736,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                     </div>
                 </label>
                 <div class="file-loaded" id="flBarAppt" style="display:none">
-                    <span class="file-loaded-dot"></span><span id="flNameAppt"></span>
+                    <span class="file-loaded-dot"></span><span id="flNameAppt"></span><span class="slot-warn hidden" id="flWarnAppt"></span>
                 </div>
             </div>
             
@@ -732,19 +750,29 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                     </div>
                 </label>
                 <div class="file-loaded" id="flBarDia" style="display:none">
-                    <span class="file-loaded-dot"></span><span id="flNameDia"></span>
+                    <span class="file-loaded-dot"></span><span id="flNameDia"></span><span class="slot-warn hidden" id="flWarnDia"></span>
                 </div>
             </div>
         </div>
         
-        <div class="filter-panel fx-reveal" style="flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-            <label class="checkbox-label">
-                <input type="checkbox" id="win1251Attendance" checked> CSV из Битрикс24 (Windows-1251)
-            </label>
-            <div class="filter-controls">
-                <button class="export-main-btn" id="exportAttendanceBtn">📊 Скачать Excel</button>
-                <button class="btn-calc" id="attendanceCalcBtn">Рассчитать доходимость 🍀</button>
+        <div class="filter-panel fx-reveal" style="flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                <div class="filter-controls">
+                    <span class="accent">📅 Период:</span>
+                    <span>с</span><input type="date" id="attDateFrom">
+                    <span>по</span><input type="date" id="attDateTo">
+                    <button class="btn-ghost" id="attDateReset">Весь период</button>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="win1251Attendance" checked> CSV (Windows-1251)
+                    </label>
+                </div>
+                <div class="filter-controls">
+                    <button class="export-main-btn" id="exportAttendanceBtn">📊 Скачать Excel</button>
+                    <button class="export-main-btn" id="exportAttendanceCsvBtn">📄 CSV</button>
+                    <button class="btn-calc" id="attendanceCalcBtn">Рассчитать доходимость 🍀</button>
+                </div>
             </div>
+            <div class="log-text" id="attendanceLogText"></div>
         </div>
         
         <div id="attendanceLoading" class="loading" style="display:none">⏳ Идет анализ файлов... 🍀</div>
@@ -803,6 +831,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 </div>
                 <div class="filter-controls">
                     <button class="export-main-btn" id="exportTrafficBtn">📊 Скачать Excel</button>
+                    <button class="export-main-btn" id="exportTrafficCsvBtn">📄 CSV</button>
                     <button class="btn-calc" id="trafficCalcBtn">Рассчитать 🦋</button>
                 </div>
             </div>
@@ -857,6 +886,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 </div>
                 <div class="filter-controls">
                     <button class="export-main-btn" id="exportMplLeadsBtn">📊 Скачать Excel</button>
+                    <button class="export-main-btn" id="exportMplLeadsCsvBtn">📄 CSV</button>
                     <button class="btn-calc" id="mplLeadsCalcBtn">Рассчитать отчет ✨</button>
                 </div>
             </div>
@@ -869,11 +899,11 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
         <!-- ПЛАШКА НА 2 ОТДЕЛЕНИЯ: ЛУЧШИЕ И ХУДШИЕ -->
         <div class="stats-bar two-col fx-reveal" id="statsBarMplLeads" style="display:none">
             <div class="stat-card best-card">
-                <div class="stat-label">🏆 Лучшие результаты (CV в назначение, от 5 лидов)</div>
+                <div class="stat-label">🏆 Лучшие результаты (CV = назначено / взято, от 5 взятых)</div>
                 <div class="rank-list" id="mplBestList"></div>
             </div>
             <div class="stat-card worst-card">
-                <div class="stat-label">⚠️ Худшие результаты (CV в назначение, от 5 лидов)</div>
+                <div class="stat-label">⚠️ Худшие результаты (CV = назначено / взято, от 5 взятых)</div>
                 <div class="rank-list" id="mplWorstList"></div>
             </div>
         </div>
@@ -896,6 +926,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                             <input type="checkbox" id="nlOnlyWorkingCheck"> Только с касаниями за выбранный день
                         </label>
                         <button class="nl-copy-btn" id="nlCopyBtn" type="button" title="Скопировать список для вставки в мессенджер">📋 Копировать</button>
+                        <button class="nl-copy-btn" id="nlCsvBtn" type="button" title="Скачать список в CSV" style="background:var(--surface);color:var(--theme-accent);border:1.5px solid var(--theme-mid)">📄 CSV</button>
                     </div>
                 </div>
                 <div class="table-scroll">
@@ -1263,6 +1294,27 @@ function escAttr(s) {
     return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); 
 }
 
+/* ---------- Выгрузка в CSV: UTF-8 с BOM и «;», чтобы Excel и Google Sheets открыли без плясок ---------- */
+function csvCell(v) {
+    var s = (v === null || v === undefined) ? "" : String(v);
+    if (/[";\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+}
+
+function csvStamp() { return new Date().toISOString().slice(0, 10); }
+
+function downloadCsv(filename, aoa) {
+    var lines = aoa.map(function(row) { return row.map(csvCell).join(";"); });
+    var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = String(filename).replace(/\.(xlsx|csv)$/i, "") + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    showToast("CSV скачан");
+}
+
 function getGlobalDateRange(cache, shortFormat) {
     if(!cache || !cache.length) return "";
     var min = null, max = null;
@@ -1417,6 +1469,19 @@ function exportShifts() {
     XLSX.writeFile(wb, "Смены_" + (shiftsSheetName || "отчет") + ".xlsx");
 }
 
+function buildShiftsAoa() {
+    var aoa = [["Группа","Сотрудник","Ник","График","Смен","Часов"]];
+    for (var g in shiftsResults) {
+        shiftsResults[g].forEach(function(e){ aoa.push([g, e.name, e.nick, e.type, e.shifts, e.hours]); });
+    }
+    return aoa;
+}
+
+function exportShiftsCsv() {
+    if (!Object.keys(shiftsResults).length) { showToast("Сначала загрузите файл смен", 'err'); return; }
+    downloadCsv("Смены_" + (shiftsSheetName || "отчет") + "_" + csvStamp(), buildShiftsAoa());
+}
+
 function initShifts() {
     var el = document.getElementById("fileUploadShifts");
     if(!el) return;
@@ -1442,6 +1507,8 @@ function initShifts() {
     });
     document.getElementById("sheetSelectShifts").addEventListener("change", function() { processShiftsSheet(this.value); }); 
     document.getElementById("exportShiftsBtn").addEventListener("click", exportShifts);
+    var shiftsCsvBtn = document.getElementById("exportShiftsCsvBtn");
+    if (shiftsCsvBtn) shiftsCsvBtn.addEventListener("click", exportShiftsCsv);
 
     wireTableSort("shiftsTable", function(key, isAsc) {
         for (var g in shiftsResults) {
@@ -1459,6 +1526,7 @@ function initShifts() {
    ВКЛАДКА 2: СДЕЛКИ
    ============================================================ */
 var rawDealsCache = [], dealsSortedList = [];
+var dealsStatsSnapshot = null;
 
 function renderDealsTable() {
     var tbody = document.getElementById("tableBodyDeals"); 
@@ -1519,6 +1587,49 @@ function runDealsAnalytics() {
     document.getElementById("dealsFilterPanel").style.display = "flex"; 
     document.getElementById("statsBarDeals").style.display = "grid"; 
     document.getElementById("tableCardDeals").style.display = "block";
+
+    dealsStatsSnapshot = {
+        total: total, neca: neca, men: men, age: age, bankr: bankr, cis: cis, validDates: validDates,
+        from: document.getElementById("dtFromInput").value,
+        to: document.getElementById("dtToInput").value
+    };
+    document.getElementById("dealsToolbar").style.display = "flex";
+    document.getElementById("dealsToolbarInfo").textContent = "Причин в таблице: " + dealsSortedList.length;
+}
+
+function buildDealsAoa() {
+    var d = dealsStatsSnapshot || {};
+    var pctOf = function(v) { return d.total ? (v / d.total * 100).toFixed(2).replace(".", ",") : "0,00"; };
+    var aoa = [];
+    aoa.push(["Период:", (d.from || "—") + "  —  " + (d.to || "—")]);
+    aoa.push(["Строк в файле:", rawDealsCache.length]);
+    aoa.push([]);
+    aoa.push(["Показатель", "Значение", "Доля от сделок в периоде, %"]);
+    aoa.push(["Всего сделок", d.total || 0, "100,00"]);
+    aoa.push(["Не ЦА", d.neca || 0, pctOf(d.neca || 0)]);
+    aoa.push(["Мужчины", d.men || 0, pctOf(d.men || 0)]);
+    aoa.push(["Не ЦА по возрасту", d.age || 0, pctOf(d.age || 0)]);
+    aoa.push(["Банкрот/просрочник", d.bankr || 0, pctOf(d.bankr || 0)]);
+    aoa.push(["Из СНГ", d.cis || 0, pctOf(d.cis || 0)]);
+    aoa.push([]);
+    aoa.push(["Причина закрытия МПЛ", "Кол-во за сутки", "Доля от созданных, %", "Категория"]);
+    dealsSortedList.forEach(function(item) {
+        var isNeca = NECA_KEYWORDS.some(function(kw){ return item.name.toLowerCase().indexOf(kw) !== -1; });
+        aoa.push([item.name, item.count, item.pct.toFixed(2).replace(".", ","), isNeca ? "Не ЦА" : "Отказ"]);
+    });
+    return aoa;
+}
+
+function exportDealsExcel() {
+    if (!dealsSortedList.length) { showToast("Сначала загрузите выгрузку сделок", 'err'); return; }
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDealsAoa()), "Сделки");
+    XLSX.writeFile(wb, "Сделки_" + csvStamp() + ".xlsx");
+}
+
+function exportDealsCsv() {
+    if (!dealsSortedList.length) { showToast("Сначала загрузите выгрузку сделок", 'err'); return; }
+    downloadCsv("Сделки_" + csvStamp(), buildDealsAoa());
 }
 
 function initDeals() {
@@ -1545,6 +1656,11 @@ function initDeals() {
     var fmtDT = function(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
     document.getElementById("dtFromInput").value = fmtDT(from); 
     document.getElementById("dtToInput").value = fmtDT(to);
+
+    var dealsXlsBtn = document.getElementById("exportDealsBtn");
+    if (dealsXlsBtn) dealsXlsBtn.addEventListener("click", exportDealsExcel);
+    var dealsCsvBtn = document.getElementById("exportDealsCsvBtn");
+    if (dealsCsvBtn) dealsCsvBtn.addEventListener("click", exportDealsCsv);
 
     wireTableSort("dealsTable", function(key, isAsc) {
         dealsSortedList.sort(function(a, b) {
@@ -1702,6 +1818,33 @@ function exportMarketingExcel() {
     XLSX.writeFile(wb, "Маркетинг_Отчет_" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
 
+function buildMarketingAoa() {
+    var base = ["UTM Метка","Пришло","Обработано","Назначено ДВД","CV в назначение %","Дошло","CV Доход. %","ЗНР","CV в ЗНР %"];
+    var names = ["Мужчины","Не ЦА возр.","Банкрот/просроч.","Из СНГ","Не оставлял заявку","Недозвон","Отказ от платн.","Жесткий негатив","Возраж.отказ","Без обучения","Дубль","Не понимает по-русски","Уже наша ученица"];
+    var headers = base.slice();
+    names.forEach(function(n){ headers.push(n, "CV из ЗНР %"); });
+
+    var aoa = [
+        ["Период выгрузки:", getGlobalDateRange(rawMarketingCache, false)],
+        [],
+        headers
+    ];
+
+    marketingExportStore.forEach(function(row) {
+        var er = [row.tag, row.prislo, row.obrab, row.nazn, row.cvNazn, row.doshlo, row.cvDoshlo, row.znr, row.cvZnr];
+        row.reasonsRaw.forEach(function(num, i){
+            er.push(num, row.znrNum ? ((num / row.znrNum) * 100).toFixed(2).replace(".", ",") + "%" : "0,00%");
+        });
+        aoa.push(er);
+    });
+    return aoa;
+}
+
+function exportMarketingCsv() {
+    if (!marketingExportStore.length) { showToast("Сначала рассчитайте воронку", 'err'); return; }
+    downloadCsv("Маркетинг_Отчет_" + csvStamp(), buildMarketingAoa());
+}
+
 function initMarketing() {
     var el = document.getElementById("fileUploadMarketing");
     if(!el) return;
@@ -1756,6 +1899,8 @@ function initMarketing() {
 
     document.getElementById("marketingCalcBtn").addEventListener("click", runMarketingAnalytics); 
     document.getElementById("exportMarketingBtn").addEventListener("click", exportMarketingExcel);
+    var mktCsvBtn = document.getElementById("exportMarketingCsvBtn");
+    if (mktCsvBtn) mktCsvBtn.addEventListener("click", exportMarketingCsv);
 
     wireTableSort("marketingTable", function(key, isAsc) {
         marketingExportStore.sort(function(a, b) {
@@ -1771,11 +1916,132 @@ function initMarketing() {
    ============================================================ */
 var attendanceStatsStore = null, attendanceUnassignedStore = [];
 
+/* ---------- «Доходимость»: кэш файлов, проверка слота, фильтр по датам ---------- */
+var attendanceRawCache = { leads: null, appt: null, dia: null };
+var attendanceFiles = { leads: null, appt: null, dia: null };
+
+var ATT_SLOT_RULES = {
+    leads: { need: ["первый звонок кто"] },
+    appt:  { need: ["кем передано в оп"] },
+    dia:   { need: ["кем передано в оп"], also: ["оплачено"] }
+};
+
+var ATT_FIELD_LABELS = {
+    "первый звонок кто": "1line Первый звонок кто",
+    "кем передано в оп": "1line Кем передано в ОП",
+    "оплачено": "Оплачено, руб"
+};
+
+var ATT_SLOT_IDS = {
+    leads: ["flBarLeads", "flNameLeads", "flWarnLeads"],
+    appt:  ["flBarAppt",  "flNameAppt",  "flWarnAppt"],
+    dia:   ["flBarDia",   "flNameDia",   "flWarnDia"]
+};
+
+function validateAttendanceSlot(rows, key) {
+    var rule = ATT_SLOT_RULES[key];
+    if (!rows || !rows.length) return { ok: false, text: "файл пуст или не прочитался" };
+    var sample = rows[0];
+    for (var i = 0; i < rule.need.length; i++) {
+        if (!findColumnName(sample, rule.need[i])) {
+            return { ok: false, text: "нет поля «" + (ATT_FIELD_LABELS[rule.need[i]] || rule.need[i]) + "» — файл не для этого слота" };
+        }
+    }
+    if (rule.also) {
+        var has = false;
+        for (var j = 0; j < rule.also.length; j++) if (findColumnName(sample, rule.also[j])) has = true;
+        if (!has) return { ok: false, text: "нет поля «Оплачено, руб» — это не выгрузка проведённых ДИА" };
+    }
+    return { ok: true, text: "формат подходит" };
+}
+
+function setSlotWarn(id, res) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = "slot-warn " + (res.ok ? "ok" : "bad");
+    el.textContent = res.ok ? "✓ " + res.text : "⚠ " + res.text;
+}
+
+function filterRowsByDateFields(rows, fromVal, toVal, phrases) {
+    if (!rows || !rows.length) return [];
+    if (!fromVal && !toVal) return rows;
+    var dtFrom = fromVal ? new Date(fromVal + "T00:00:00") : null;
+    var dtTo = toVal ? new Date(toVal + "T23:59:59") : null;
+    return rows.filter(function(r) {
+        var dt = null;
+        for (var i = 0; i < phrases.length && !dt; i++) dt = parseBitrixDate(getFieldValue(r, phrases[i]));
+        if (!dt) return false;
+        if (dtFrom && dt < dtFrom) return false;
+        if (dtTo && dt > dtTo) return false;
+        return true;
+    });
+}
+
+/* Если «Первый звонок кто» пуст — лид засчитываем ответственному.
+   Исключения: сделки, закрытые по причинам «Дубль» и «мужчина». */
+function applyOwnerFallback(rows) {
+    if (!rows || !rows.length) return rows;
+    var sample = rows[0];
+    var fstKey = findColumnName(sample, "1line Первый звонок кто") || findColumnName(sample, "первый звонок кто") || "1line Первый звонок кто";
+    var ownKey = findColumnName(sample, "ответственный");
+    if (!ownKey) return rows;
+    var reasonKey = findColumnName(sample, "причина закрытия мпл") || findColumnName(sample, "причина закрыт");
+
+    return rows.map(function(r) {
+        var fst = r[fstKey] ? String(r[fstKey]).trim() : "";
+        var owner = r[ownKey] ? String(r[ownKey]).trim() : "";
+        var reason = reasonKey && r[reasonKey] ? String(r[reasonKey]).toLowerCase() : "";
+        var isJunk = reason.indexOf("дубл") !== -1 || reason.indexOf("мужчин") !== -1;
+        if (fst || !owner || isJunk) return r;
+        var copy = {};
+        for (var k in r) copy[k] = r[k];
+        copy[fstKey] = owner;
+        return copy;
+    });
+}
+
+function readAttendanceSlot(key, file, isWin) {
+    var ids = ATT_SLOT_IDS[key];
+    attendanceFiles[key] = file;
+    document.getElementById(ids[1]).textContent = file.name;
+    document.getElementById(ids[0]).style.display = "flex";
+    return readDataFile(file, isWin).then(function(data) {
+        attendanceRawCache[key] = data;
+        setSlotWarn(ids[2], validateAttendanceSlot(data, key));
+        return data;
+    }).catch(function(err) {
+        attendanceRawCache[key] = null;
+        setSlotWarn(ids[2], { ok: false, text: "не удалось прочитать файл" });
+        showToast("Ошибка чтения " + file.name + ": " + err.message, "err");
+    });
+}
+
+function bindAttendanceSlot(inputId, key) {
+    var el = document.getElementById(inputId);
+    if (!el) return;
+    el.addEventListener("change", function(e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        readAttendanceSlot(key, f, document.getElementById("win1251Attendance").checked);
+    });
+}
+
+function reloadAttendanceSlots() {
+    var isWin = document.getElementById("win1251Attendance").checked;
+    ["leads", "appt", "dia"].forEach(function(k) {
+        if (attendanceFiles[k]) readAttendanceSlot(k, attendanceFiles[k], isWin);
+    });
+}
+
 function processAttendanceFiles() {
     var fLeads = document.getElementById("fileLeads").files[0];
     var fAppt = document.getElementById("fileAppt").files[0];
     var fDia = document.getElementById("fileDia").files[0];
     if (!fLeads && !fAppt && !fDia) { showToast("Загрузите хотя бы один файл", 'err'); return; }
+    if ((fLeads && !attendanceRawCache.leads) || (fAppt && !attendanceRawCache.appt) || (fDia && !attendanceRawCache.dia)) {
+        showToast("Файл ещё не прочитан — подождите пару секунд или выберите его заново", "err");
+        return;
+    }
     
     var groups = appState.teamGroups; 
     if (!groups || Object.keys(groups).length === 0) { showToast("Сначала добавьте команды во вкладке «Настройки»", 'err'); return; }
@@ -1799,8 +2065,13 @@ function processAttendanceFiles() {
     
     var isWin = document.getElementById("win1251Attendance").checked;
     
-    Promise.all([ readDataFile(fLeads, isWin), readDataFile(fAppt, isWin), readDataFile(fDia, isWin) ]).then(function(arr) {
-        var leadsData = arr[0], apptData = arr[1], diaData = arr[2];
+    var attFrom = document.getElementById("attDateFrom").value;
+    var attTo = document.getElementById("attDateTo").value;
+
+    Promise.resolve().then(function() {
+        var leadsData = applyOwnerFallback(filterRowsByDateFields(attendanceRawCache.leads, attFrom, attTo, ["дата создани", "дата"]));
+        var apptData = filterRowsByDateFields(attendanceRawCache.appt, attFrom, attTo, ["дата создани", "дата"]);
+        var diaData = filterRowsByDateFields(attendanceRawCache.dia, attFrom, attTo, ["дата/время диа", "дата диа", "изначальная дата время диа", "дата создани", "дата"]);
         
         if (leadsData.length) { 
             var col = findColumnName(leadsData[0], "1line Первый звонок кто") || findColumnName(leadsData[0], "первый звонок кто"); 
@@ -1886,6 +2157,12 @@ function renderAttendanceTable(stats, groups, unassignedList) {
     html += attendanceRow("ИТОГО ПО ВСЕМ ГРУППАМ", grand.leads, grand.appt, grand.dia, grand.revenue, true, "grand-total"); 
     html += "</tbody></table>"; 
     document.getElementById("attendanceTableContainer").innerHTML = html;
+
+    var fromVal = document.getElementById("attDateFrom") ? document.getElementById("attDateFrom").value : "";
+    var toVal = document.getElementById("attDateTo") ? document.getElementById("attDateTo").value : "";
+    var periodTxt = (!fromVal && !toVal) ? "весь период" : ((fromVal || "…") + " — " + (toVal || "…"));
+    var logEl = document.getElementById("attendanceLogText");
+    if (logEl) logEl.textContent = "📊 " + periodTxt + " · лидов: " + grand.leads + " · назначено: " + grand.appt + " · проведено ДИА: " + grand.dia + " · оплачено: " + grand.revenue.toLocaleString("ru-RU") + " ₽";
 }
 
 function exportAttendanceExcel() {
@@ -1916,10 +2193,78 @@ function exportAttendanceExcel() {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Доходимость"); XLSX.writeFile(wb, "Доходимость_ОП_" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
 
+function buildAttendanceAoa() {
+    if (!attendanceStatsStore) return null;
+    var groups = appState.teamGroups;
+    var head = ["Менеджер","Назначено","Проведено ДИА","CV назн/проведено","Всего лидов","КВ МПВЛ","КВ лид→назнач","Оплачено, руб"];
+    var aoa = [head];
+    var grand = { leads: 0, appt: 0, dia: 0, revenue: 0 };
+
+    function rowOf(name, d) {
+        return [name, d.appt, d.dia,
+            d.appt > 0 ? fmtPct(d.dia / d.appt * 100) : "0,00%",
+            d.leads,
+            d.leads > 0 ? fmtPct(d.dia / d.leads * 100) : "0,00%",
+            d.leads > 0 ? fmtPct(d.appt / d.leads * 100) : "0,00%",
+            d.revenue];
+    }
+
+    for (var g in groups) {
+        aoa.push([g, "", "", "", "", "", "", ""]);
+        var gt = { leads: 0, appt: 0, dia: 0, revenue: 0 };
+        groups[g].forEach(function(name) {
+            var d = attendanceStatsStore[normalizeString(name)];
+            if (!d) return;
+            gt.leads += d.leads; gt.appt += d.appt; gt.dia += d.dia; gt.revenue += d.revenue;
+            aoa.push(rowOf(d.name, d));
+        });
+        grand.leads += gt.leads; grand.appt += gt.appt; grand.dia += gt.dia; grand.revenue += gt.revenue;
+        aoa.push(["ИТОГО " + g, gt.appt, gt.dia, gt.appt > 0 ? fmtPct(gt.dia / gt.appt * 100) : "0,00%", gt.leads, gt.leads > 0 ? fmtPct(gt.dia / gt.leads * 100) : "0,00%", gt.leads > 0 ? fmtPct(gt.appt / gt.leads * 100) : "0,00%", gt.revenue]);
+        aoa.push([]);
+    }
+
+    if (attendanceUnassignedStore && attendanceUnassignedStore.length) {
+        aoa.push(["НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ", "", "", "", "", "", "", ""]);
+        var ur = { leads: 0, appt: 0, dia: 0, revenue: 0 };
+        attendanceUnassignedStore.forEach(function(d) {
+            ur.leads += d.leads; ur.appt += d.appt; ur.dia += d.dia; ur.revenue += d.revenue;
+            aoa.push(rowOf(d.name, d));
+        });
+        grand.leads += ur.leads; grand.appt += ur.appt; grand.dia += ur.dia; grand.revenue += ur.revenue;
+        aoa.push(["ИТОГО НЕ РАСПРЕДЕЛЕННЫЕ", ur.appt, ur.dia, ur.appt > 0 ? fmtPct(ur.dia / ur.appt * 100) : "0,00%", ur.leads, ur.leads > 0 ? fmtPct(ur.dia / ur.leads * 100) : "0,00%", ur.leads > 0 ? fmtPct(ur.appt / ur.leads * 100) : "0,00%", ur.revenue]);
+        aoa.push([]);
+    }
+
+    aoa.push(["ИТОГО ПО ВСЕМ", grand.appt, grand.dia, grand.appt > 0 ? fmtPct(grand.dia / grand.appt * 100) : "0,00%", grand.leads, grand.leads > 0 ? fmtPct(grand.dia / grand.leads * 100) : "0,00%", grand.leads > 0 ? fmtPct(grand.appt / grand.leads * 100) : "0,00%", grand.revenue]);
+    return aoa;
+}
+
+function exportAttendanceCsv() {
+    if (!attendanceStatsStore) { showToast("Сначала постройте отчёт", 'err'); return; }
+    var fromVal = document.getElementById("attDateFrom").value;
+    var toVal = document.getElementById("attDateTo").value;
+    var aoa = buildAttendanceAoa();
+    aoa.unshift(["Период:", (!fromVal && !toVal) ? "весь период" : ((fromVal || "…") + " — " + (toVal || "…"))], []);
+    downloadCsv("Доходимость_ОП_" + csvStamp(), aoa);
+}
+
 function initAttendance() {
-    bindFileName("fileLeads", "flBarLeads", "flNameLeads"); 
-    bindFileName("fileAppt", "flBarAppt", "flNameAppt"); 
-    bindFileName("fileDia", "flBarDia", "flNameDia");
+    bindAttendanceSlot("fileLeads", "leads");
+    bindAttendanceSlot("fileAppt", "appt");
+    bindAttendanceSlot("fileDia", "dia");
+
+    var winCheck = document.getElementById("win1251Attendance");
+    if (winCheck) winCheck.addEventListener("change", reloadAttendanceSlots);
+
+    var attReset = document.getElementById("attDateReset");
+    if (attReset) attReset.addEventListener("click", function() {
+        document.getElementById("attDateFrom").value = "";
+        document.getElementById("attDateTo").value = "";
+        if (attendanceStatsStore) processAttendanceFiles();
+    });
+
+    var attCsvBtn = document.getElementById("exportAttendanceCsvBtn");
+    if (attCsvBtn) attCsvBtn.addEventListener("click", exportAttendanceCsv);
     var btn = document.getElementById("attendanceCalcBtn");
     if(btn) btn.addEventListener("click", processAttendanceFiles); 
     var exp = document.getElementById("exportAttendanceBtn");
@@ -2224,6 +2569,63 @@ function exportTrafficExcel() {
     XLSX.writeFile(wb, "Аналитика_Трафика_МПЛ_" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
 
+function buildTrafficAoa() {
+    var pct = function(a, b) { return b > 0 ? (a / b * 100).toFixed(2).replace(".", ",") : "0,00"; };
+    var aoa = [["Период выгрузки:", getGlobalDateRange(globalTrafficRawCache, false)], []];
+    var groups = appState.teamGroups;
+
+    trafficSortedTags.forEach(function(tag) {
+        aoa.push(["МЕТКА: " + tag]);
+        aoa.push(["Команда / менеджер","Взято в работу","Назначено ДВД","CV назн/обраб, %","Дошло","CV дошло/назн, %"]);
+
+        var stats = trafficStatsStore[tag] || {};
+        var tagTotal = { leads: 0, appt: 0, arrived: 0 };
+
+        for (var g in groups) {
+            var rows = [], gt = { leads: 0, appt: 0, arrived: 0 };
+            groups[g].forEach(function(name) {
+                var d = stats[normalizeString(name)];
+                if (d && (d.leads > 0 || d.appt > 0 || d.arrived > 0)) {
+                    gt.leads += d.leads; gt.appt += d.appt; gt.arrived += d.arrived;
+                    rows.push([d.name, d.leads || 0, d.appt || 0, pct(d.appt, d.leads), d.arrived || 0, pct(d.arrived, d.appt)]);
+                }
+            });
+            if (rows.length) {
+                aoa.push(["▸ " + g]);
+                rows.forEach(function(rw){ aoa.push(rw); });
+                aoa.push(["Итого " + g, gt.leads, gt.appt, pct(gt.appt, gt.leads), gt.arrived, pct(gt.arrived, gt.appt)]);
+                tagTotal.leads += gt.leads; tagTotal.appt += gt.appt; tagTotal.arrived += gt.arrived;
+            }
+        }
+
+        var uRows = [], ut = { leads: 0, appt: 0, arrived: 0 };
+        for (var umk in trafficUnassignedNames) {
+            var ud = stats[umk];
+            if (ud && (ud.leads > 0 || ud.appt > 0 || ud.arrived > 0)) {
+                ut.leads += ud.leads; ut.appt += ud.appt; ut.arrived += ud.arrived;
+                uRows.push([ud.name, ud.leads || 0, ud.appt || 0, pct(ud.appt, ud.leads), ud.arrived || 0, pct(ud.arrived, ud.appt)]);
+            }
+        }
+        if (uRows.length) {
+            aoa.push(["⚠️ НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ"]);
+            uRows.forEach(function(rw){ aoa.push(rw); });
+            aoa.push(["Итого не распределённые", ut.leads, ut.appt, pct(ut.appt, ut.leads), ut.arrived, pct(ut.arrived, ut.appt)]);
+            tagTotal.leads += ut.leads; tagTotal.appt += ut.appt; tagTotal.arrived += ut.arrived;
+        }
+
+        aoa.push(["ИТОГО ПО МЕТКЕ", tagTotal.leads, tagTotal.appt, pct(tagTotal.appt, tagTotal.leads), tagTotal.arrived, pct(tagTotal.arrived, tagTotal.appt)]);
+        aoa.push([]);
+        aoa.push([]);
+    });
+
+    return aoa;
+}
+
+function exportTrafficCsv() {
+    if (!trafficSortedTags.length) { showToast("Сначала рассчитайте трафик", 'err'); return; }
+    downloadCsv("Аналитика_Трафика_МПЛ_" + csvStamp(), buildTrafficAoa());
+}
+
 function initTraffic() {
     var el = document.getElementById("fileTraffic");
     if(!el) return;
@@ -2250,6 +2652,8 @@ function initTraffic() {
     if(btn) btn.addEventListener("click", processTrafficFiles);
     var exp = document.getElementById("exportTrafficBtn");
     if(exp) exp.addEventListener("click", exportTrafficExcel);
+    var trfCsvBtn = document.getElementById("exportTrafficCsvBtn");
+    if(trfCsvBtn) trfCsvBtn.addEventListener("click", exportTrafficCsv);
     
     var searchInput = document.getElementById("trafficManagerSearch");
     if (searchInput) {
@@ -2709,6 +3113,8 @@ function renderMplLeadsView(filteredCount, hasDiaCols) {
             grpAppt += d.appt;
             
             var cvNum = d.leads > 0 ? (d.appt / d.leads * 100) : 0;
+
+            // Рейтинг: взято = «Первый звонок кто», назначено = «Кем передано в ОП»
             if (d.leads >= 5) {
                 rankedManagers.push({ name: name, group: groupTitle, leads: d.leads, appt: d.appt, cv: cvNum });
             }
@@ -2807,7 +3213,7 @@ function renderMplLeadsView(filteredCount, hasDiaCols) {
         return list.map(function(m, idx) {
             return "<div class='rank-item'>" +
                 "<div class='rank-left'><span class='rank-medal'>" + medals[idx] + "</span><div><div class='rank-name'>" + escAttr(m.name) + "</div><div class='rank-group'>" + escAttr(m.group) + "</div></div></div>" +
-                "<div class='rank-right'><span class='rank-counts'>" + m.appt + "/" + m.leads + "</span>" + getCvHtml(m.cv, th.cvNazn) + "</div>" +
+                "<div class='rank-right'><span class='rank-counts' title='Кем передано в ОП / Первый звонок кто'>" + m.appt + "/" + m.leads + "</span>" + getCvHtml(m.cv, th.cvNazn) + "</div>" +
             "</div>";
         }).join("");
     };
@@ -2878,6 +3284,47 @@ function exportMplLeadsExcel() {
     XLSX.writeFile(wb, "Аналитика_Лиды_МПЛ_" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
 
+function buildMplLeadsAoa() {
+    var aoa = [
+        ["Период выгрузки:", getGlobalDateRange(rawMplLeadsCache, false)],
+        [],
+        ["Группа", "Менеджер", "Дата", "Всего лидов", "Назначено ДВД", "CV в назначение %", "Остаток в работе", "Стадии (от большего)", "Причины закрытия (от большего)"]
+    ];
+    mplLeadsExportStore.forEach(function(row) {
+        aoa.push([row.group, row.name, row.date, row.leads, row.appt, row.cv, row.remainder, row.stages, row.reasons]);
+    });
+    return aoa;
+}
+
+function exportMplLeadsCsv() {
+    if (!mplLeadsExportStore.length) { showToast("Сначала рассчитайте отчёт", 'err'); return; }
+    downloadCsv("Аналитика_Лиды_МПЛ_" + csvStamp(), buildMplLeadsAoa());
+}
+
+function buildNewLeadsAoa() {
+    var st = globalNewLeadsStore.lastRender;
+    if (!st || !st.groups || !st.groups.length) return null;
+    var aoa = [
+        ["Период:", st.dateLabel],
+        ["Всего «Новый лид»:", st.total],
+        ["Сделок с касаниями:", st.working],
+        []
+    ];
+    aoa.push(["Группа", "Менеджер", "Новых лидов", "Касаний", "Статус"]);
+    st.groups.forEach(function(grp) {
+        grp.rows.forEach(function(r) {
+            aoa.push([grp.label, r.name, r.count, r.isWorking ? r.activityCount : 0, r.isWorking ? "Есть касания" : "Без касаний"]);
+        });
+    });
+    return aoa;
+}
+
+function exportNewLeadsCsv() {
+    var aoa = buildNewLeadsAoa();
+    if (!aoa) { showToast("Нет данных для выгрузки", 'err'); return; }
+    downloadCsv("Новый_лид_" + csvStamp(), aoa);
+}
+
 function initMplLeads() {
     bindFileName("fileUploadMplLeads", "fileLoadedBarMplLeads", "fileLoadedNameMplLeads");
     
@@ -2913,6 +3360,8 @@ function initMplLeads() {
     }); 
     
     document.getElementById("exportMplLeadsBtn").addEventListener("click", exportMplLeadsExcel);
+    var mplCsvBtn = document.getElementById("exportMplLeadsCsvBtn");
+    if (mplCsvBtn) mplCsvBtn.addEventListener("click", exportMplLeadsCsv);
     
     var searchInput = document.getElementById("mplLeadsManagerSearch");
     if (searchInput) {
@@ -2933,6 +3382,8 @@ function initMplLeads() {
 
     var nlCopy = document.getElementById("nlCopyBtn");
     if (nlCopy) nlCopy.addEventListener("click", copyNewLeadsReport);
+    var nlCsv = document.getElementById("nlCsvBtn");
+    if (nlCsv) nlCsv.addEventListener("click", exportNewLeadsCsv);
 }
 
 /* ============================================================
