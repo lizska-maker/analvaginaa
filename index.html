@@ -149,7 +149,6 @@ body.theme-slate .header-icon::before { content: '⚙️'; } body.theme-aqua .he
 .tab-hero.is-stuck .hero-title { font-size: clamp(20px, 2.4vw, 28px); }
 .hero-sub { font-size: 14px; color: var(--theme-text-sec); margin-top: 5px; line-height: 1.45; max-width: 62ch; }
 
-/* Кастомный поиск с крестиком для Webkit */
 input[type="search"]::-webkit-search-cancel-button {
     -webkit-appearance: searchfield-cancel-button;
     cursor: pointer;
@@ -178,10 +177,12 @@ input[type="search"]::-webkit-search-cancel-button {
 .sheet-select { appearance: none; background: var(--surface); border: 1px solid var(--theme-border); border-radius: var(--radius-sm); padding: 9px 32px 9px 14px; font-size: 14px; font-weight: 600; color: var(--theme-text-main); font-family: var(--font); box-shadow: var(--shadow-sm); cursor: pointer; outline: none; }
 .filter-panel { background: var(--surface); border: 1px solid var(--theme-border); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
 .filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
-.filter-controls input[type=datetime-local], .text-input { border: 1px solid var(--theme-border); border-radius: 10px; padding: 7px 11px; font-family: var(--font); font-size: 13px; outline: none; font-weight: 600; color: var(--theme-text-main); background: var(--theme-surface-tint); }
-.filter-controls input[type=datetime-local]:focus, .text-input:focus { border-color: var(--theme-soft); box-shadow: 0 0 0 4px var(--theme-border); background: #fff; }
+.filter-controls input[type=datetime-local], .filter-controls input[type=date], .text-input { border: 1px solid var(--theme-border); border-radius: 10px; padding: 7px 11px; font-family: var(--font); font-size: 13px; outline: none; font-weight: 600; color: var(--theme-text-main); background: var(--theme-surface-tint); }
+.filter-controls input[type=datetime-local]:focus, .filter-controls input[type=date]:focus, .text-input:focus { border-color: var(--theme-soft); box-shadow: 0 0 0 4px var(--theme-border); background: #fff; }
 .btn-calc { background: linear-gradient(135deg, var(--theme-btn-g1), var(--theme-btn-g2)); color: var(--theme-btn-text); border: none; border-radius: 11px; padding: 9px 20px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font); box-shadow: var(--shadow-glow); transition: transform 0.15s, filter 0.15s; display: inline-flex; align-items: center; gap: 8px; }
 .btn-calc:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn-ghost { background: var(--theme-surface-tint); color: var(--theme-text-sec); border: 1px solid var(--theme-border); border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font); transition: all 0.15s; }
+.btn-ghost:hover { background: var(--theme-light); color: var(--theme-accent); }
 .accent { color: var(--theme-accent); font-weight: 800; }
 .log-text { font-size: 11px; color: var(--theme-text-sec); font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 .tags-input { width: 100%; border: 1px solid var(--theme-border); border-radius: 12px; padding: 10px 14px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; outline: none; resize: vertical; color: var(--theme-text-main); background: var(--theme-surface-tint); }
@@ -194,30 +195,83 @@ input[type="search"]::-webkit-search-cancel-button {
 @keyframes shine { to { background-position: 200% center; } }
 
 .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.stats-bar.two-col { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .stat-card { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--theme-border-soft); padding: 18px 20px; position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
 .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--theme-btn-g1), var(--theme-soft)); }
+.stat-card.best-card::before { background: linear-gradient(90deg, #27ae60, #5dd98f); }
+.stat-card.worst-card::before { background: linear-gradient(90deg, #e5484d, #f59e0b); }
 .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .stat-label { font-size: 11px; font-weight: 700; color: var(--theme-text-sec); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
-.stat-value { font-size: 27px; font-weight: 900; letter-spacing: -0.03em; }
+.stat-value { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; }
 .stat-value.highlight { background: linear-gradient(135deg, var(--theme-accent), var(--theme-soft)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .stat-value.green { color: var(--green); }
+.stat-sub { font-size: 11px; color: var(--theme-text-sec); margin-top: 4px; font-weight: 600; }
+
+/* Рейтинг лучших / худших сотрудников в Лидах МПЛ */
+.rank-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.rank-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--theme-surface-tint); border: 1px solid var(--theme-border-soft); font-size: 13px; }
+.rank-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rank-medal { font-size: 15px; flex-shrink: 0; }
+.rank-name { font-weight: 800; color: var(--theme-text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-group { font-size: 11px; color: var(--theme-text-sec); font-weight: 600; }
+.rank-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.rank-counts { font-size: 12px; font-weight: 700; color: var(--theme-text-sec); }
+
+/* Раскрывающийся блок "Новый лид" */
+.new-leads-panel { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1.5px solid var(--theme-mid); overflow: hidden; margin-bottom: 18px; }
+.new-leads-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: linear-gradient(135deg, var(--theme-light), var(--theme-surface-tint)); cursor: pointer; user-select: none; gap: 12px; flex-wrap: wrap; }
+.new-leads-header:hover { background: var(--theme-light); }
+.new-leads-title { font-weight: 900; color: var(--theme-accent); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.new-leads-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.new-leads-pill { font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 99px; background: #fff; border: 1px solid var(--theme-border); color: var(--theme-text-main); }
+.new-leads-pill.active-work { background: var(--green-light); border-color: rgba(63, 174, 116, 0.35); color: #157a3c; }
+.new-leads-body { display: none; padding: 16px 20px; border-top: 1px solid var(--theme-border-soft); }
+.new-leads-panel.open .new-leads-body { display: block; animation: fadeIn 0.3s ease; }
+.new-leads-panel.open .nl-chevron { transform: rotate(180deg); }
+.nl-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--theme-border-soft); }
+.nl-day-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nl-day-btn { border: 1px solid var(--theme-border); background: var(--theme-surface-tint); color: var(--theme-text-sec); font-family: var(--font); font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; cursor: pointer; transition: all 0.15s; }
+.nl-day-btn:hover { background: var(--theme-light); color: var(--theme-accent); }
+.nl-day-btn.active { background: linear-gradient(135deg, var(--theme-btn-g1), var(--theme-btn-g2)); color: #fff; border-color: transparent; box-shadow: var(--shadow-sm); }
+.nl-status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+.nl-status-working { background: #d6f3df; color: #157a3c; }
+.nl-status-off { background: #f1f3f4; color: #5f6368; }
+
+/* Группировка менеджеров по командам + кнопка «Копировать» в блоке «Новый лид» */
+.nl-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nl-copy-btn { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--theme-btn-g1), var(--theme-btn-g2)); color: #fff; border: none; border-radius: 99px; padding: 7px 16px; font-family: var(--font); font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm); transition: transform 0.15s, filter 0.15s; white-space: nowrap; }
+.nl-copy-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.nl-copy-btn:active { transform: translateY(0); }
+.nl-group-row td { background: linear-gradient(90deg, var(--theme-light), var(--theme-surface-tint)) !important; padding: 9px 15px !important; border-top: 1px solid var(--theme-border); }
+.nl-group-row.is-unassigned td { background: linear-gradient(90deg, #fff3cd, #fffbeb) !important; }
+.nl-group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.nl-group-name { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--theme-btn-g1); }
+.nl-group-row.is-unassigned .nl-group-name { color: #b25e09; }
+.nl-group-count { font-size: 11px; font-weight: 800; color: var(--theme-text-main); background: #fff; border: 1px solid var(--theme-border); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 
 .table-card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--theme-border); overflow: hidden; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table { width: 100%; border-collapse: collapse; }
 thead th { position: sticky; top: 0; z-index: 2; background: linear-gradient(135deg, var(--theme-light), var(--theme-surface-tint)); backdrop-filter: blur(8px); padding: 12px 15px; text-align: left; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--theme-btn-g1); border-bottom: 1px solid var(--theme-border); white-space: nowrap; }
+thead th.sortable { cursor: pointer; user-select: none; transition: background 0.15s; }
+thead th.sortable:hover { background: var(--theme-mid); }
+thead th.sortable::after { content: ' ⇅'; opacity: 0.45; font-size: 10px; }
+thead th.sort-asc::after { content: ' ↑'; opacity: 1; }
+thead th.sort-desc::after { content: ' ↓'; opacity: 1; }
+
 tbody tr { border-bottom: 1px solid var(--theme-border-soft); transition: background 0.15s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--theme-surface-tint); }
 tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-space: nowrap; }
 
 .group-row td { background: linear-gradient(90deg, var(--theme-light), var(--theme-surface-tint)) !important; color: var(--theme-btn-g1); font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; padding: 9px 17px; }
+.unassigned-row td { background: #fff8e6 !important; color: #b25e09 !important; }
 .cell-name { font-weight: 700; }
 .cell-nick { font-size: 12px; color: var(--theme-text-sec); font-family: ui-monospace, monospace; }
 .cell-hours { font-size: 14px; font-weight: 900; }
 .cell-schedule { display: inline-flex; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
 
-/* НОВЫЙ ДИЗАЙН CV (ЦВЕТНЫЕ ОВАЛЫ КАК СВЕТОФОР) */
+/* ЦВЕТНЫЕ ОВАЛЫ СВЕТОФОРА */
 .cv-badge {
     display: inline-flex; align-items: center; justify-content: center;
     font-weight: 800; padding: 4px 10px; border-radius: 99px;
@@ -240,7 +294,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 
 .analytics-table-wrap table th, .analytics-table-wrap table td { text-align: center; border: 1px solid var(--theme-border-soft); }
 .analytics-table-wrap table td:first-child { text-align: left; font-weight: 700; }
-.group-header { background-color: var(--theme-light) !important; color: var(--theme-accent); font-weight: 900; text-align: left !important; font-size: 14px; cursor: pointer; user-select: none;}
+.group-header { background-color: var(--theme-light) !important; color: var(--theme-accent); font-weight: 900; text-align: left !important; font-size: 14px; cursor: pointer; user-select: none; }
 .group-total { background-color: var(--theme-surface-tint); font-weight: 800; }
 .grand-total { background: linear-gradient(90deg, var(--theme-mid), var(--theme-light)) !important; font-weight: 900; font-size: 14px; }
 .zero-val { color: #c2c7cc; }
@@ -286,7 +340,6 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 .btn-save-html:hover { transform: translateY(-2px); filter: brightness(1.1); }
 .btn-save-html:active { transform: translateY(0); }
 
-/* Плавные анимации элементов */
 .fx-reveal { opacity: 0; transform: translateY(15px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
 .fx-reveal.in { opacity: 1; transform: translateY(0); }
 
@@ -300,9 +353,13 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 .mpl-board { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--theme-border); overflow: hidden; }
 .mpl-group { border-bottom: 2px solid var(--theme-border-soft); }
 .mpl-group:last-child { border-bottom: none; }
-.mpl-group-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(135deg, var(--theme-light), var(--theme-surface-tint)); cursor: pointer; user-select: none; transition: background 0.2s; }
+.mpl-group-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(135deg, var(--theme-light), var(--theme-surface-tint)); cursor: pointer; user-select: none; transition: background 0.2s; gap: 12px; flex-wrap: wrap; }
 .mpl-group-header:hover { background: var(--theme-light); }
+.mpl-group-header.unassigned-group { background: linear-gradient(135deg, #fff3cd, #fffbeb); }
 .mpl-group-title { font-weight: 900; color: var(--theme-accent); font-size: 14px; letter-spacing: 0.5px; }
+.mpl-group-header.unassigned-group .mpl-group-title { color: #b25e09; }
+.mpl-group-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mpl-group-summary { font-size: 12px; font-weight: 800; color: var(--theme-text-main); background: rgba(255,255,255,0.75); padding: 4px 10px; border-radius: 99px; border: 1px solid var(--theme-border-soft); }
 .mpl-group-count { font-size: 12px; font-weight: 600; color: var(--theme-text-sec); display: flex; align-items: center; gap: 8px; }
 .mpl-group-body { display: none; }
 .mpl-group.open .mpl-group-body { display: block; animation: fadeIn 0.3s ease; }
@@ -310,18 +367,20 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 
 .mpl-mgr-container { border-bottom: 1px solid var(--theme-border-soft); }
 .mpl-mgr-container:last-child { border-bottom: none; }
-.mpl-mgr-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; cursor: pointer; transition: background 0.2s; background: #fff; }
+.mpl-mgr-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; cursor: pointer; transition: background 0.2s; background: #fff; gap: 12px; }
 .mpl-mgr-row:hover { background: var(--theme-surface-tint); }
 .mpl-mgr-container.open > .mpl-mgr-row { background: var(--theme-surface-tint); }
 .mpl-mgr-name { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; flex: 1; min-width: 150px; }
-.mpl-mgr-stats { display: flex; align-items: center; gap: 24px; flex: 2; justify-content: flex-end; }
-.mpl-numbers { display: flex; align-items: center; gap: 8px; min-width: 90px;}
+.mpl-mgr-stats { display: flex; align-items: center; gap: 18px; flex: 2; justify-content: flex-end; }
+.mpl-numbers { display: flex; align-items: center; gap: 8px; min-width: 90px; }
 .mpl-num-block { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .mpl-lbl { font-size: 9px; color: var(--theme-text-sec); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
 .mpl-val { font-size: 15px; font-weight: 800; color: var(--theme-text-main); }
 .mpl-arrow { color: var(--text-tertiary); font-size: 14px; margin-top: 10px; }
 .mpl-divider { color: var(--theme-border); font-weight: 300; margin-top: 6px; }
-.expand-icon { font-size: 18px; font-weight: 400; color: var(--text-tertiary); transition: transform 0.3s, color 0.3s; width: 16px; text-align: center; margin-top: 6px; }
+.mpl-progress-wrap { width: 84px; height: 8px; background: var(--theme-border-soft); border-radius: 99px; overflow: hidden; flex-shrink: 0; }
+.mpl-progress-fill { height: 100%; background: linear-gradient(90deg, var(--theme-btn-g1), var(--theme-soft)); border-radius: 99px; transition: width 0.35s ease; }
+.expand-icon { font-size: 18px; font-weight: 400; color: var(--text-tertiary); transition: transform 0.3s, color 0.3s; width: 16px; text-align: center; margin-top: 2px; }
 
 /* Вложенные даты */
 .mpl-mgr-details { display: none; flex-direction: column; gap: 8px; padding: 12px 20px; background: linear-gradient(to right, var(--theme-surface-tint), #fff); border-top: 1px dashed var(--theme-border-soft); }
@@ -342,14 +401,13 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
 .details-col { flex: 1; min-width: 250px; }
 .mpl-date-details .details-col:first-child { border-right: 2px solid var(--theme-mid); padding-right: 24px; margin-right: 24px; }
 
-.details-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--theme-border-soft); padding-bottom: 8px; margin-bottom: 8px; height: 32px;}
+.details-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--theme-border-soft); padding-bottom: 8px; margin-bottom: 8px; height: 32px; }
 .dhr-title { font-size: 12px; font-weight: 800; color: var(--theme-accent); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
-.dhr-rem { background: var(--theme-light); color: var(--theme-accent); padding: 2px 6px; border-radius: 6px; font-size: 12px; font-weight: 900;}
+.dhr-rem { background: var(--theme-light); color: var(--theme-accent); padding: 2px 6px; border-radius: 6px; font-size: 12px; font-weight: 900; }
 .dhr-cols { display: flex; align-items: center; font-size: 11px; font-weight: 800; color: var(--theme-accent); text-transform: uppercase; width: 250px; }
 .dhr-col-count { width: 60px; text-align: center; }
 .dhr-col-pct { width: 120px; text-align: right; line-height: 1.2; }
 .dhr-sub { text-transform: none; font-size: 12px; font-weight: 700; opacity: 0.75; }
-.dhr-col-bar { width: 70px; padding-left: 10px; }
 
 .details-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .details-table td { padding: 8px 0; border-bottom: 1px dashed rgba(0,0,0,0.05); font-weight: 600; color: var(--theme-text-sec); }
@@ -370,11 +428,13 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
     .tab-btn { font-size: 12px; padding: 7px 12px; }
     .bg-decor { opacity: 0.32; }
     .stats-bar { grid-template-columns: 1fr 1fr; }
+    .stats-bar.two-col { grid-template-columns: 1fr; }
     .upload-zone { flex-wrap: wrap; }
     .upload-btn { width: 100%; text-align: center; }
     #toastStack { left: 12px; right: 12px; bottom: 12px; }
     .toast { min-width: 0; max-width: none; }
-    .mpl-mgr-stats { gap: 12px; }
+    .mpl-mgr-stats { gap: 10px; }
+    .mpl-progress-wrap { display: none; }
     .mpl-date-details { flex-direction: column; padding: 16px 12px; }
     .mpl-date-details .details-col:first-child { border-right: none; padding-right: 0; margin-right: 0; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 2px solid var(--theme-mid); }
     .dhr-cols { width: 180px; }
@@ -450,9 +510,16 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
         </div>
         
         <div class="table-card table-scroll fx-reveal" id="tableCardShifts" style="display:none">
-            <table>
+            <table id="shiftsTable">
                 <thead>
-                    <tr><th>Сотрудник</th><th>Ник</th><th>График</th><th>Факт смен</th><th>Итого часов</th><th>Статус</th></tr>
+                    <tr>
+                        <th class="sortable" data-sort="name">Сотрудник</th>
+                        <th class="sortable" data-sort="nick">Ник</th>
+                        <th class="sortable" data-sort="type">График</th>
+                        <th class="sortable" data-sort="shifts">Факт смен</th>
+                        <th class="sortable" data-sort="hours">Итого часов</th>
+                        <th>Статус</th>
+                    </tr>
                 </thead>
                 <tbody id="tableBodyShifts"></tbody>
             </table>
@@ -505,9 +572,13 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
         </div>
         
         <div class="table-card table-scroll fx-reveal" id="tableCardDeals" style="display:none">
-            <table>
+            <table id="dealsTable">
                 <thead>
-                    <tr><th>Причина закрытия МПЛ</th><th>Кол-во за сутки</th><th>Доля от созданных</th></tr>
+                    <tr>
+                        <th class="sortable" data-sort="name">Причина закрытия МПЛ</th>
+                        <th class="sortable" data-sort="count">Кол-во за сутки</th>
+                        <th class="sortable" data-sort="pct">Доля от созданных</th>
+                    </tr>
                 </thead>
                 <tbody id="tableBodyDeals"></tbody>
             </table>
@@ -520,7 +591,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
             <span class="hero-badge">☁️</span>
             <div class="hero-text">
                 <h1 class="hero-title">Аналитика маркетинга</h1>
-                <p class="hero-sub">Воронка по рекламным UTM-меткам и качество пришедших лидов.</p>
+                <p class="hero-sub">Воронка по рекламным UTM-меткам (назначения учитываются по паре «Кем передано + Дата ДИА»).</p>
             </div>
         </div>
         
@@ -553,6 +624,10 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                     <option value="UTM Campaign">UTM Campaign</option>
                     <option value="Название сделки">Название сделки</option>
                 </select>
+                <span class="accent" style="margin-left:8px;">📅 Период:</span>
+                <span>с</span><input type="date" id="mktDateFrom">
+                <span>по</span><input type="date" id="mktDateTo">
+                <button class="btn-ghost" id="mktDateReset" title="Сбросить фильтр дат">Весь файл</button>
                 <button class="export-main-btn" id="exportMarketingBtn" style="margin-left:auto">📊 Скачать Excel</button>
             </div>
             <div>
@@ -565,20 +640,28 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 <button class="btn-calc" id="marketingCalcBtn">Рассчитать воронку</button>
             </div>
         </div>
+
+        <div class="stats-bar fx-reveal" id="statsBarMarketing" style="display:none">
+            <div class="stat-card"><div class="stat-label">Пришло по меткам</div><div class="stat-value" id="mStatPrislo">0</div></div>
+            <div class="stat-card"><div class="stat-label">Обработано</div><div class="stat-value" id="mStatObrab">0</div></div>
+            <div class="stat-card"><div class="stat-label">Назначено ДВД</div><div class="stat-value highlight" id="mStatNazn">0</div><div class="stat-sub" id="mStatCvNazn">CV: 0%</div></div>
+            <div class="stat-card"><div class="stat-label">Дошло на ДИА</div><div class="stat-value green" id="mStatDoshlo">0</div><div class="stat-sub" id="mStatCvDoshlo">CV: 0%</div></div>
+            <div class="stat-card"><div class="stat-label">Закрыто не реал.</div><div class="stat-value" id="mStatZnr">0</div><div class="stat-sub" id="mStatCvZnr">Доля: 0%</div></div>
+        </div>
         
         <div class="table-card table-scroll fx-reveal" id="tableCardMarketing" style="display:none">
             <table id="marketingTable">
                 <thead>
                     <tr>
-                        <th rowspan="2">UTM Метка</th>
-                        <th rowspan="2">Пришло</th>
-                        <th rowspan="2">Обраб.</th>
-                        <th rowspan="2">Назнач.</th>
-                        <th rowspan="2">CV Назнач</th>
-                        <th rowspan="2">Дошло</th>
-                        <th rowspan="2">CV Доход.</th>
-                        <th rowspan="2">ЗНР</th>
-                        <th rowspan="2">CV ЗНР</th>
+                        <th rowspan="2" class="sortable" data-sort="tag">UTM Метка</th>
+                        <th rowspan="2" class="sortable" data-sort="prislo">Пришло</th>
+                        <th rowspan="2" class="sortable" data-sort="obrab">Обраб.</th>
+                        <th rowspan="2" class="sortable" data-sort="nazn">Назнач.</th>
+                        <th rowspan="2" class="sortable" data-sort="cvNaznNum">CV Назнач</th>
+                        <th rowspan="2" class="sortable" data-sort="doshlo">Дошло</th>
+                        <th rowspan="2" class="sortable" data-sort="cvDoshloNum">CV Доход.</th>
+                        <th rowspan="2" class="sortable" data-sort="znr">ЗНР</th>
+                        <th rowspan="2" class="sortable" data-sort="cvZnrNum">CV ЗНР</th>
                         <th colspan="2">Мужчины</th>
                         <th colspan="2">Не ЦА возр.</th>
                         <th colspan="2">Банкрот</th>
@@ -606,7 +689,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
             <span class="hero-badge">🍀</span>
             <div class="hero-text">
                 <h1 class="hero-title">Доходимость ОП</h1>
-                <p class="hero-sub">Путь лида от назначения до оплаты в разрезе менеджеров.</p>
+                <p class="hero-sub">Путь лида от назначения до оплаты в разрезе менеджеров и групп.</p>
             </div>
         </div>
         
@@ -676,7 +759,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
             <span class="hero-badge">🦋</span>
             <div class="hero-text">
                 <h1 class="hero-title">Трафик по МПЛ</h1>
-                <p class="hero-sub">Авто-поиск меток и распределение трафика по командам.</p>
+                <p class="hero-sub">Авто-поиск меток и распределение трафика по командам и неучтённым сотрудникам.</p>
             </div>
         </div>
         
@@ -687,7 +770,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                     <div class="upload-icon">📊</div>
                     <div class="upload-text">
                         <div class="upload-label">Загрузите базу сделок</div>
-                        <div class="upload-sub">Один общий файл для расчета (Взято в работу, Назначено, Дошедшие)</div>
+                        <div class="upload-sub">Один общий файл для расчета (Взято в работу, Назначено ДВД, Дошедшие)</div>
                     </div>
                 </label>
                 <div class="file-loaded" id="flBarTraffic" style="display:none">
@@ -710,6 +793,10 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                         <option value="UTM Campaign">UTM Campaign</option>
                         <option value="Название сделки">Название сделки</option>
                     </select>
+                    <span class="accent">📅 Период:</span>
+                    <span>с</span><input type="date" id="trfDateFrom">
+                    <span>по</span><input type="date" id="trfDateTo">
+                    <button class="btn-ghost" id="trfDateReset">Весь файл</button>
                     <label class="checkbox-label">
                         <input type="checkbox" id="win1251Traffic" checked> CSV (Windows-1251)
                     </label>
@@ -737,7 +824,7 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
             <span class="hero-badge">✨</span>
             <div class="hero-text">
                 <h1 class="hero-title">Лиды МПЛ</h1>
-                <p class="hero-sub">Анализ сделок в работе у МПЛ и подробная информация по стадиям после звонка.</p>
+                <p class="hero-sub">Рейтинг менеджеров по конверсии, контроль стадии «Новый лид» по дням и сводки по группам.</p>
             </div>
         </div>
         
@@ -759,9 +846,15 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
         
         <div class="filter-panel fx-reveal" style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="win1251MplLeads" checked> CSV (Windows-1251)
-                </label>
+                <div class="filter-controls">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="win1251MplLeads" checked> CSV (Windows-1251)
+                    </label>
+                    <span class="accent" style="margin-left:8px;">📅 Период:</span>
+                    <span>с</span><input type="date" id="mplDateFrom">
+                    <span>по</span><input type="date" id="mplDateTo">
+                    <button class="btn-ghost" id="mplDateReset">Весь файл</button>
+                </div>
                 <div class="filter-controls">
                     <button class="export-main-btn" id="exportMplLeadsBtn">📊 Скачать Excel</button>
                     <button class="btn-calc" id="mplLeadsCalcBtn">Рассчитать отчет ✨</button>
@@ -772,11 +865,57 @@ tbody td { padding: 12px 15px; font-size: 13px; vertical-align: middle; white-sp
                 <span id="mplLeadsLogText" class="log-text"></span>
             </div>
         </div>
+
+        <!-- ПЛАШКА НА 2 ОТДЕЛЕНИЯ: ЛУЧШИЕ И ХУДШИЕ -->
+        <div class="stats-bar two-col fx-reveal" id="statsBarMplLeads" style="display:none">
+            <div class="stat-card best-card">
+                <div class="stat-label">🏆 Лучшие результаты (CV в назначение, от 5 лидов)</div>
+                <div class="rank-list" id="mplBestList"></div>
+            </div>
+            <div class="stat-card worst-card">
+                <div class="stat-label">⚠️ Худшие результаты (CV в назначение, от 5 лидов)</div>
+                <div class="rank-list" id="mplWorstList"></div>
+            </div>
+        </div>
+
+        <!-- РАСКРЫВАЮЩИЙСЯ СПИСОК: ЛИДЫ В СТАДИИ "НОВЫЙ ЛИД" -->
+        <div class="new-leads-panel fx-reveal" id="mplNewLeadsPanel" style="display:none">
+            <div class="new-leads-header" onclick="toggleNewLeadsPanel()">
+                <div class="new-leads-title">🆕 Неразобранные сделки в стадии «Новый лид»</div>
+                <div class="new-leads-meta">
+                    <span class="new-leads-pill" id="nlTotalBadge">Всего «Новый лид»: 0</span>
+                    <span class="new-leads-pill active-work" id="nlWorkingBadge">Сделок с касаниями: 0</span>
+                    <span class="chevron nl-chevron">▼</span>
+                </div>
+            </div>
+            <div class="new-leads-body">
+                <div class="nl-toolbar">
+                    <div class="nl-day-pills" id="nlDayPills"></div>
+                    <div class="nl-actions">
+                        <label class="checkbox-label" style="font-size:12px;">
+                            <input type="checkbox" id="nlOnlyWorkingCheck"> Только с касаниями за выбранный день
+                        </label>
+                        <button class="nl-copy-btn" id="nlCopyBtn" type="button" title="Скопировать список для вставки в мессенджер">📋 Копировать</button>
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Менеджер</th>
+                                <th>Стадия «Новый лид»</th>
+                                <th>Касания за дату</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nlTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
         
         <div id="mplLeadsLoading" class="loading" style="display:none">⏳ Обработка данных... ✨</div>
-        <div class="mpl-board fx-reveal" id="mplLeadsBoard" style="display:none">
-            <!-- Сюда встраивается аккордеон через JS -->
-        </div>
+        <div class="mpl-board fx-reveal" id="mplLeadsBoard" style="display:none"></div>
     </section>
 
     <!-- ВКЛАДКА 7: НАСТРОЙКИ -->
@@ -826,45 +965,40 @@ var _htmlTemplate = document.documentElement.outerHTML;
    ============================================================ */
 var DEFAULT_STATE = {
     teamGroups: {
-   "ГРУППА НАДИ": [
-    "Вострецова Алёна", "Гаврилова Алёна", "Туманова Юлия", "Швакова Нина",
-    "Зайнуллина Камилла", "Давыдова Христина", "Облогина Алиса", "Гусева Мариэлла",
-    "Афанасова Яна", "Шуваева Елена", "Владимирова Гульназ", "Магомединова Карина",
-    "Алимханова Дженнет", "Новожилова Полина", "Четверткова Виктория"
-],
-"ГРУППА ЭЛИНЫ": [
-    "Журина Виктория", "Романова Екатерина", "Мальцева Наталья", "Долгова Диана",
-    "Полякова Валерия", "Рустамова Динара", "Путкарадзе Роза", "Недина Вероника",
-    "Рыльцова Юлия", "Матлахова Юлия", "Саитова Аделина", "Темникова Анастасия",
-    "Дуплищева Юлия", "Демчак Жанна", "Бельмасова Алла", "Скворцова Алина",
-    "Плиско Мария"
-],
-"ГРУППА ДАШИ": [
-    "Шерогорова Юлия", "Перевозова Ирина", "Калиненко Анна", "Шарова Альфия",
-    "Посадская Полина", "Компанец Марина", "Постникова Полина", "Яриш Алевтина",
-    "Дарабаих Елизавета", "Майорова Екатерина", "Пирогова Валерия", "Макеева Наталья",
-    "Савченко Анастасия", "Фокина Наталия", "Бирюкова Екатерина", "Козлова Татьяна",
-    "Фоминова Мария", "Лондарь Алина", "Четина Лилия", "Акдодова Камилла"
-],
-"ГРУППА СВЕТЛАНЫ": [
-    "Коновалова Вера", "Хализова Эллина", "Шаповалова Анастасия", "Хаперцева Надежда",
-    "Куровская Ксения", "Лейтнер Олеся", "Крылова Анастасия", "Яковенко Мария",
-    "Адушева Юлия", "Китаева Татьяна", "Сомова Эльвира", "Литвинова Марина",
-    "Каминская Дарья", "Синичкина Марина", "Шайхутдинова Лилия", "Белова Татьяна",
-    "Модная Оксана", "Кувяткина Елизавета", "Колкаманова Олеся", "Пашова Анастасия",
-    "Тамбиева Алия", "Усенко Дарья", "Милютина Екатерина", "Кужлева Юлия",
-    "Коломиец Татьяна", "Шувалова Кристина", "Скорб Дарья", "Дебликова Ольга",
-    "Блимготова Татьяна", "Груздь Полина", "Худякова Дарья", "Базарова Дарья",
-    "Бойко Дарья", "Самойлова Лилия"
-],
-"ЦО АНЯ": [
-    "Матвеева Надежда", "Фалькова Оксана", "Ильмурзина Аделина", "Желонкина Арина",
-    "Лысак Анастасия", "Попович Яна", "Хасанова Алсу", "Маслова Елена",
-    "Боярко Валерия", "Александрова Арина"
-]
+        "Группа Элины": [
+            "Журина Виктория", "Романова Екатерина", "Мальцева Наталья", "Давыдова Христина",
+            "Владимирова Гульназ", "Гусева Мариэлла", "Долгова Диана", "Смирнова Кристина",
+            "Полякова Валерия", "Рустамова Динара", "Путкарадзе Роза", "Недина Вероника",
+            "Рыльцова Юлия", "Матлахова Юлия", "Саитова Аделина", "Дуплищева Юлия",
+            "Бельмасова Алла", "Скворцова Алина", "Плиско Мария", "Андреева Елена",
+            "Хасанова Алсу", "Лысак Анастасия", "Афанасова Яна", "Ильмурзина Аделина",
+            "Боярко Валерия", "Попович Яна"
+        ],
+        "Группа Даши": [
+            "Шерогорова Юлия", "Перевозова Ирина", "Калиненко Анна", "Шарова Альфия",
+            "Компанец Марина", "Посадская Полина", "Постникова Полина", "Вострецова Алёна",
+            "Яриш Алевтина", "Дарабаих Елизавета", "Майорова Екатерина", "Пирогова Валерия",
+            "Макеева Наталья", "Савченко Анастасия", "Фокина Наталия", "Бирюкова Екатерина",
+            "Козлова Татьяна", "Лондарь Алина", "Четина Лилия", "Акдодова Камилла",
+            "Макеева Нина", "Гаврилова Алёна", "Зайнуллина Камилли", "Облогина Алиса",
+            "Ширяева Дарья", "Желонкина Арина", "Фоминова Мария"
+        ],
+        "Группа Светы": [
+            "Коновалова Вера", "Хализова Эллина", "Шаповалова Анастасия", "Хаперцева Надежда",
+            "Куровская Ксения", "Лейтнер Олеся", "Крылова Анастасия", "Адушева Юлия",
+            "Китаева Татьяна", "Сомова Эльвира", "Литвинова Марина", "Каминская Дарья",
+            "Шайхутдинова Лилия", "Белова Татьяна", "Кувяткина Елизавета", "Милютина Екатерина",
+            "Усенко Дарья", "Болдырева Юлия", "Хромова Анастасия", "Гариева Камилла",
+            "Анисимова Ксения", "Нарута Диана", "Ерощенко Лидия", "Овсянникова Юлия",
+            "Громова Виктория", "Синичкина Марина", "Сапунова Юлия", "Нуралиева Мария",
+            "Машенцева Юлия", "Демчак Жанна"
+        ]
     },
     settings: {
-        mplLeads: { cvNazn: { green: 34, yellow: 30 } }, 
+        mplLeads: { 
+            cvNazn: { green: 34, yellow: 30 },
+            cvDoshlo: { green: 40, yellow: 30 }
+        }, 
         attendance: {
             convDia: { green: 33, yellow: 30 },
             convMpvl: { green: 12, yellow: 10 },
@@ -906,6 +1040,7 @@ var appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
 var NECA_KEYWORDS = ["мужчин", "снг", "+60", "автобрак", "банкрот", "просроч", "больше 47", "до 18", "дубль", "по-русски", "без обучени", "наша учениц"];
 var THRESHOLD_META = [
     { group: "mplLeads",   key: "cvNazn",   title: "✨ Лиды МПЛ / Маркетинг: CV в назначение" },
+    { group: "mplLeads",   key: "cvDoshlo", title: "☁️ Маркетинг: CV в доходимость (Дошло/Назн)" },
     { group: "attendance", key: "convDia",  title: "🍀 Доходимость: CV назначение/проведено" },
     { group: "attendance", key: "convMpvl", title: "🍀 Доходимость: КВ МПВЛ" },
     { group: "attendance", key: "convAppt", title: "🍀 Доходимость: КВ из лида в назначение" },
@@ -923,7 +1058,7 @@ var TAB_THEMES = {
 };
 
 /* ============================================================
-   ОСНОВНЫЕ УТИЛИТЫ И ФУНКЦИИ
+   ОСНОВНЫЕ УТИЛИТЫ И ТОЧНЫЙ ПОИСК КОЛОНОК
    ============================================================ */
 function showToast(msg, type) {
     var stack = document.getElementById('toastStack');
@@ -938,28 +1073,71 @@ function showToast(msg, type) {
     }, 3200);
 }
 
+var NAME_ALIAS_MAP = {
+    "зайнулина камилла":  "зайнуллина камилли",
+    "зайнулина камилли":  "зайнуллина камилли",
+    "зайнуллина камилла": "зайнуллина камилли"
+};
+
 function normalizeString(str) { 
     if (!str) return ""; 
-    return String(str).trim().toLowerCase().split(/\s+/).sort().join(" "); 
+    var key = String(str).trim().toLowerCase().replace(/ё/g, 'е').split(/\s+/).sort().join(" ");
+    return NAME_ALIAS_MAP[key] || key; 
 }
 
 function findColumnName(row, targetPhrase) {
-    if (!row) return null; 
-    var target = targetPhrase.toLowerCase().replace(/\s+/g, "");
-    for (var key in row) { 
-        if (!key) continue; 
-        var cleanKey = String(key).toLowerCase().replace(/\s+/g, ""); 
-        if (cleanKey.indexOf(target) !== -1 || target.indexOf(cleanKey) !== -1) return key; 
+    if (!row || !targetPhrase) return null; 
+    var targetClean = targetPhrase.toLowerCase().replace(/\s+/g, "");
+    var keys = Object.keys(row);
+    
+    for (var i = 0; i < keys.length; i++) {
+        if (!keys[i]) continue;
+        var kClean = String(keys[i]).toLowerCase().replace(/\s+/g, "");
+        if (kClean === targetClean) return keys[i];
+    }
+    for (var j = 0; j < keys.length; j++) {
+        if (!keys[j]) continue;
+        var kClean2 = String(keys[j]).toLowerCase().replace(/\s+/g, "");
+        if (kClean2.indexOf(targetClean) !== -1) return keys[j];
+    }
+    for (var k = 0; k < keys.length; k++) {
+        if (!keys[k]) continue;
+        var kClean3 = String(keys[k]).toLowerCase().replace(/\s+/g, "");
+        if (kClean3.length > 3 && targetClean.indexOf(kClean3) !== -1) return keys[k];
     }
     return null;
 }
 
 function getFieldValue(row, subKey) {
-    var target = subKey.toLowerCase();
-    for (var key in row) { 
-        if (key.toLowerCase().indexOf(target) !== -1) return row[key]; 
-    } 
-    return null;
+    var col = findColumnName(row, subKey);
+    return col ? row[col] : null;
+}
+
+function checkHasDiaDateColumns(sampleRow) {
+    if (!sampleRow) return false;
+    return !!(findColumnName(sampleRow, "дата/время диа") || findColumnName(sampleRow, "изначальная дата время диа") || findColumnName(sampleRow, "дата диа"));
+}
+
+function isAssignedDvd(row, hasDiaCols) {
+    var passed = getFieldValue(row, "1line кем передано в оп") || getFieldValue(row, "кем передано");
+    if (!passed || String(passed).trim() === "") return false;
+    if (!hasDiaCols) return true;
+    
+    var dtDia = getFieldValue(row, "дата/время диа") || getFieldValue(row, "дата диа");
+    var initDtDia = getFieldValue(row, "изначальная дата время диа");
+    var hasDt = (dtDia && String(dtDia).trim() !== "") || (initDtDia && String(initDtDia).trim() !== "");
+    return !!hasDt;
+}
+
+function getKnownManagersMap() {
+    var map = {};
+    var groups = appState.teamGroups || {};
+    for (var g in groups) {
+        groups[g].forEach(function(name) {
+            map[normalizeString(name)] = { name: name, group: g };
+        });
+    }
+    return map;
 }
 
 function readDataFile(file, isWin1251) {
@@ -971,6 +1149,7 @@ function readDataFile(file, isWin1251) {
             Papa.parse(file, { 
                 header: true, 
                 skipEmptyLines: true, 
+                worker: true,
                 encoding: isWin1251 ? "windows-1251" : "UTF-8", 
                 complete: function(r){ resolve(r.data); }, 
                 error: function(err){ reject(err); } 
@@ -991,6 +1170,7 @@ function readDataFile(file, isWin1251) {
 
 function parseBitrixDate(str) {
     if (!str) return null; 
+    if (str instanceof Date) return isNaN(str.getTime()) ? null : str;
     var clean = String(str).replace(/"/g, "").trim(); 
     var p = clean.split(" "); 
     if (!p[0]) return null;
@@ -1008,15 +1188,50 @@ function parseBitrixDate(str) {
     return new Date(y, m - 1, d, h, min, s);
 }
 
+function filterRowsByDateInputs(rows, fromInputId, toInputId) {
+    var fromVal = document.getElementById(fromInputId).value;
+    var toVal = document.getElementById(toInputId).value;
+    if (!fromVal && !toVal) return rows;
+    
+    var dtFrom = fromVal ? new Date(fromVal + "T00:00:00") : null;
+    var dtTo = toVal ? new Date(toVal + "T23:59:59") : null;
+    
+    return rows.filter(function(r) {
+        var dtStr = getFieldValue(r, "дата создани") || getFieldValue(r, "дата");
+        var dt = parseBitrixDate(dtStr);
+        if (!dt) return false;
+        if (dtFrom && dt < dtFrom) return false;
+        if (dtTo && dt > dtTo) return false;
+        return true;
+    });
+}
+
+function populateDateInputsFromCache(cache, fromInputId, toInputId) {
+    var min = null, max = null;
+    cache.forEach(function(r) {
+        var dtStr = getFieldValue(r, "дата создани") || getFieldValue(r, "дата");
+        var dt = parseBitrixDate(dtStr);
+        if (dt) {
+            if (!min || dt < min) min = dt;
+            if (!max || dt > max) max = dt;
+        }
+    });
+    var fmtIso = function(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+    };
+    if (min) document.getElementById(fromInputId).value = fmtIso(min);
+    if (max) document.getElementById(toInputId).value = fmtIso(max);
+}
+
 function fmtPct(num) { 
     return num.toFixed(2).replace(".", ",") + "%"; 
 }
 
 function getCvHtml(percentValue, thresholdGroup) {
-    let num = parseFloat(percentValue);
+    var num = parseFloat(percentValue);
     if (isNaN(num) || num === 0) return "<span class='cv-badge cv-empty'>0,00%</span>";
     
-    let color = "red";
+    var color = "red";
     if (thresholdGroup) {
         if (num >= thresholdGroup.green) color = "green";
         else if (num >= thresholdGroup.yellow) color = "yellow";
@@ -1025,9 +1240,9 @@ function getCvHtml(percentValue, thresholdGroup) {
 }
 
 function getZnrCvHtml(percentValue) {
-    let num = parseFloat(percentValue);
+    var num = parseFloat(percentValue);
     if (isNaN(num) || num === 0) return "<span class='cv-badge cv-empty'>0,00%</span>";
-    let color = num >= 50 ? "red" : "empty";
+    var color = num >= 50 ? "red" : "empty";
     return "<span class='cv-badge cv-" + color + "'>" + fmtPct(num) + "</span>";
 }
 
@@ -1068,6 +1283,22 @@ function getGlobalDateRange(cache, shortFormat) {
     };
     if(f(min) === f(max)) return f(min);
     return "с " + f(min) + " по " + f(max);
+}
+
+function wireTableSort(tableId, onSortCallback) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    table.querySelectorAll("thead th.sortable").forEach(function(th) {
+        th.addEventListener("click", function() {
+            var key = th.dataset.sort;
+            var isAsc = !th.classList.contains("sort-asc");
+            table.querySelectorAll("thead th.sortable").forEach(function(h) {
+                h.classList.remove("sort-asc", "sort-desc");
+            });
+            th.classList.add(isAsc ? "sort-asc" : "sort-desc");
+            onSortCallback(key, isAsc);
+        });
+    });
 }
 
 /* ============================================================
@@ -1211,12 +1442,34 @@ function initShifts() {
     });
     document.getElementById("sheetSelectShifts").addEventListener("change", function() { processShiftsSheet(this.value); }); 
     document.getElementById("exportShiftsBtn").addEventListener("click", exportShifts);
+
+    wireTableSort("shiftsTable", function(key, isAsc) {
+        for (var g in shiftsResults) {
+            shiftsResults[g].sort(function(a, b) {
+                var va = a[key], vb = b[key];
+                if (typeof va === "string") return isAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+                return isAsc ? (va - vb) : (vb - va);
+            });
+        }
+        renderShiftsTable(shiftsResults);
+    });
 }
 
 /* ============================================================
    ВКЛАДКА 2: СДЕЛКИ
    ============================================================ */
-var rawDealsCache = [];
+var rawDealsCache = [], dealsSortedList = [];
+
+function renderDealsTable() {
+    var tbody = document.getElementById("tableBodyDeals"); 
+    tbody.innerHTML = '<tr class="group-row"><td colspan="3">☀️ Распределение причин отказов</td></tr>';
+    
+    dealsSortedList.forEach(function(item) {
+        var isNeca = NECA_KEYWORDS.some(function(kw){ return item.name.toLowerCase().indexOf(kw) !== -1; });
+        var badge = isNeca ? '<span class="badge badge-neca">🚫 Не ЦА</span>' : '<span class="badge badge-other">Отказ</span>';
+        tbody.innerHTML += "<tr><td class='cell-name'>" + escAttr(item.name) + " " + badge + "</td><td style='font-weight:700;font-size:14px'>" + item.count + "</td><td style='color:var(--theme-text-sec);font-weight:600'>" + item.pct.toFixed(1) + "%</td></tr>"; 
+    });
+}
 
 function runDealsAnalytics() {
     if (!rawDealsCache.length) return;
@@ -1235,7 +1488,7 @@ function runDealsAnalytics() {
     });
     
     shiftRows.forEach(function(row) { 
-        var reason = String(getFieldValue(row, "причина закрыт") || "").trim(); 
+        var reason = String(getFieldValue(row, "причина закрытия мпл") || getFieldValue(row, "причина закрыт") || "").trim(); 
         if (!reason) return;
         
         reasons[reason] = (reasons[reason] || 0) + 1; 
@@ -1256,16 +1509,12 @@ function runDealsAnalytics() {
     document.getElementById("dCis").textContent = cis; 
     document.getElementById("dealsLogText").textContent = "📊 Строк: " + rawDealsCache.length + " | Дат: " + validDates + " | В сутки: " + total;
     
-    var tbody = document.getElementById("tableBodyDeals"); 
-    tbody.innerHTML = '<tr class="group-row"><td colspan="3">☀️ Распределение причин отказов</td></tr>';
-    
-    Object.keys(reasons).map(function(k){ return [k, reasons[k]]; }).sort(function(a, b){ return b[1] - a[1]; }).forEach(function(pair) {
-        var name = pair[0], count = pair[1];
-        var isNeca = NECA_KEYWORDS.some(function(kw){ return name.toLowerCase().indexOf(kw) !== -1; });
-        var badge = isNeca ? '<span class="badge badge-neca">🚫 Не ЦА</span>' : '<span class="badge badge-other">Отказ</span>';
-        var pct = total ? ((count / total) * 100).toFixed(1) + "%" : "0%";
-        tbody.innerHTML += "<tr><td class='cell-name'>" + name + " " + badge + "</td><td style='font-weight:700;font-size:14px'>" + count + "</td><td style='color:var(--theme-text-sec);font-weight:600'>" + pct + "</td></tr>"; 
-    });
+    dealsSortedList = Object.keys(reasons).map(function(k) {
+        var c = reasons[k];
+        return { name: k, count: c, pct: total ? (c / total) * 100 : 0 };
+    }).sort(function(a, b) { return b.count - a.count; });
+
+    renderDealsTable();
     
     document.getElementById("dealsFilterPanel").style.display = "flex"; 
     document.getElementById("statsBarDeals").style.display = "grid"; 
@@ -1296,6 +1545,14 @@ function initDeals() {
     var fmtDT = function(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
     document.getElementById("dtFromInput").value = fmtDT(from); 
     document.getElementById("dtToInput").value = fmtDT(to);
+
+    wireTableSort("dealsTable", function(key, isAsc) {
+        dealsSortedList.sort(function(a, b) {
+            if (key === "name") return isAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+            return isAsc ? (a[key] - b[key]) : (b[key] - a[key]);
+        });
+        renderDealsTable();
+    });
 }
 
 /* ============================================================
@@ -1309,6 +1566,21 @@ function buildMarketingSubHeader() {
     document.getElementById("marketingSubHeader").innerHTML = html; 
 }
 
+function renderMarketingTableRows() {
+    var tbody = document.getElementById("tableBodyMarketing"); 
+    tbody.innerHTML = "";
+    var th = appState.settings.mplLeads || {};
+
+    marketingExportStore.forEach(function(row) {
+        var cells = row.reasonsRaw.map(function(num) { 
+            var pct = row.znrNum > 0 ? ((num / row.znrNum) * 100).toFixed(2) + "%" : "0.00%"; 
+            return "<td><b>" + num + "</b></td><td style='color:var(--theme-text-sec);font-weight:600'>" + pct + "</td>"; 
+        }).join("");
+        
+        tbody.innerHTML += "<tr><td class='cell-name' style='color:var(--theme-accent);font-weight:700'>" + escAttr(row.tag) + "</td><td><b>" + row.prislo + "</b></td><td>" + row.obrab + "</td><td style='font-weight:700'>" + row.nazn + "</td><td>" + getCvHtml(row.cvNaznNum, th.cvNazn) + "</td><td style='font-weight:700'>" + row.doshlo + "</td><td>" + getCvHtml(row.cvDoshloNum, th.cvDoshlo || th.cvNazn) + "</td><td><b>" + row.znr + "</b></td><td>" + getZnrCvHtml(row.cvZnrNum) + "</td>" + cells + "</tr>"; 
+    });
+}
+
 function runMarketingAnalytics() {
     if (!rawMarketingCache.length) return;
     
@@ -1317,23 +1589,23 @@ function runMarketingAnalytics() {
     
     if (!tags.length) { showToast("Укажите хотя бы одну метку", 'err'); return; }
     
+    var activeRows = filterRowsByDateInputs(rawMarketingCache, "mktDateFrom", "mktDateTo");
+    var hasDiaCols = checkHasDiaDateColumns(activeRows[0] || rawMarketingCache[0]);
+
     marketingExportStore = []; 
-    var tbody = document.getElementById("tableBodyMarketing"); 
-    tbody.innerHTML = "";
-    
-    var th = appState.settings.mplLeads || {};
+    var sumPrislo = 0, sumObrab = 0, sumNazn = 0, sumDoshlo = 0, sumZnr = 0;
     
     var stageOf = function(r) { 
         var st = getFieldValue(r, "стадия сделки") || getFieldValue(r, "стадия") || ""; 
         return String(st).trim().toUpperCase(); 
     };
     var reasonOf = function(r) { 
-        var s = getFieldValue(r, "причина закрыт") || ""; 
+        var s = getFieldValue(r, "причина закрытия мпл") || getFieldValue(r, "причина закрыт") || ""; 
         return String(s).toLowerCase(); 
     };
     
     tags.forEach(function(tag) {
-        var matched = rawMarketingCache.filter(function(row) { 
+        var matched = activeRows.filter(function(row) { 
             var val = getFieldValue(row, chosenCol); 
             return val && String(val).trim().toLowerCase() === tag.toLowerCase(); 
         });
@@ -1341,10 +1613,7 @@ function runMarketingAnalytics() {
         var prislo = matched.length;
         var obrab = matched.filter(function(r){ return stageOf(r) !== "НОВЫЙ ЛИД"; }).length;
         
-        var naznRows = matched.filter(function(r) { 
-            var val = getFieldValue(r, "кем передано"); 
-            return val && String(val).trim() !== ""; 
-        });
+        var naznRows = matched.filter(function(r) { return isAssignedDvd(r, hasDiaCols); });
         var nazn = naznRows.length;
         
         var doshloRows = matched.filter(function(r) { 
@@ -1355,6 +1624,8 @@ function runMarketingAnalytics() {
         
         var znrRows = matched.filter(function(r){ return stageOf(r).indexOf("ЗАКРЫТО НЕ РЕАЛИЗОВАНО") !== -1; }); 
         var znr = znrRows.length;
+
+        sumPrislo += prislo; sumObrab += obrab; sumNazn += nazn; sumDoshlo += doshlo; sumZnr += znr;
         
         var cvDoshloNum = nazn > 0 ? (doshlo / nazn) * 100 : 0;
         var cvNaznNum = prislo > 0 ? (nazn / prislo) * 100 : 0;
@@ -1382,27 +1653,36 @@ function runMarketingAnalytics() {
         var raw = [cnt.men, cnt.age, cnt.bankr, cnt.cis, cnt.neost, cnt.ndz, cnt.platn, cnt.mat, cnt.vozr, cnt.bezob, cnt.dubl, cnt.rus, cnt.uchen];
         
         marketingExportStore.push({ 
-            tag: tag, prislo: prislo, obrab: obrab, nazn: nazn, cvNazn: (prislo>0?fmtPct(cvNaznNum):"0.00%"), 
-            doshlo: doshlo, cvDoshlo: (nazn>0?fmtPct(cvDoshloNum):"0.00%"), znr: znr, cvZnr: (obrab>0?fmtPct(cvZnrNum):"0.00%"), 
+            tag: tag, prislo: prislo, obrab: obrab, nazn: nazn, 
+            cvNaznNum: cvNaznNum, cvNazn: (prislo>0?fmtPct(cvNaznNum):"0,00%"), 
+            doshlo: doshlo, 
+            cvDoshloNum: cvDoshloNum, cvDoshlo: (nazn>0?fmtPct(cvDoshloNum):"0,00%"), 
+            znr: znr, 
+            cvZnrNum: cvZnrNum, cvZnr: (obrab>0?fmtPct(cvZnrNum):"0,00%"), 
             reasonsRaw: raw, znrNum: znr 
         });
-        
-        var cells = raw.map(function(num) { 
-            var pct = znr > 0 ? ((num / znr) * 100).toFixed(2) + "%" : "0.00%"; 
-            return "<td><b>" + num + "</b></td><td style='color:var(--theme-text-sec);font-weight:600'>" + pct + "</td>"; 
-        }).join("");
-        
-        tbody.innerHTML += "<tr><td class='cell-name' style='color:var(--theme-accent);font-weight:700'>" + tag + "</td><td><b>" + prislo + "</b></td><td>" + obrab + "</td><td style='font-weight:700'>" + nazn + "</td><td>" + getCvHtml(cvNaznNum, th.cvNazn) + "</td><td style='font-weight:700'>" + doshlo + "</td><td>" + getCvHtml(cvDoshloNum, th.cvNazn) + "</td><td><b>" + znr + "</b></td><td>" + getZnrCvHtml(cvZnrNum) + "</td>" + cells + "</tr>"; 
     });
     
-    document.getElementById("marketingLogText").textContent = "✅ Воронка построена. Записей: " + rawMarketingCache.length; 
+    renderMarketingTableRows();
+
+    document.getElementById("mStatPrislo").textContent = sumPrislo;
+    document.getElementById("mStatObrab").textContent = sumObrab;
+    document.getElementById("mStatNazn").textContent = sumNazn;
+    document.getElementById("mStatCvNazn").textContent = "CV в назн: " + (sumPrislo ? fmtPct(sumNazn / sumPrislo * 100) : "0,00%");
+    document.getElementById("mStatDoshlo").textContent = sumDoshlo;
+    document.getElementById("mStatCvDoshlo").textContent = "CV доход: " + (sumNazn ? fmtPct(sumDoshlo / sumNazn * 100) : "0,00%");
+    document.getElementById("mStatZnr").textContent = sumZnr;
+    document.getElementById("mStatCvZnr").textContent = "Доля ЗНР: " + (sumObrab ? fmtPct(sumZnr / sumObrab * 100) : "0,00%");
+
+    document.getElementById("marketingLogText").textContent = "✅ Строк в периоде: " + activeRows.length + " из " + rawMarketingCache.length + (hasDiaCols ? " | ДВД: с датой ДИА" : ""); 
+    document.getElementById("statsBarMarketing").style.display = "grid";
     document.getElementById("tableCardMarketing").style.display = "block";
 }
 
 function exportMarketingExcel() {
     if (!marketingExportStore.length) { showToast("Сначала рассчитайте воронку", 'err'); return; }
     var wb = XLSX.utils.book_new();
-    var base = ["UTM Метка","Пришло","Обработано","Назначено","CV в назначение %","Дошло","CV Доход. %","ЗНР","CV в ЗНР %"];
+    var base = ["UTM Метка","Пришло","Обработано","Назначено ДВД","CV в назначение %","Дошло","CV Доход. %","ЗНР","CV в ЗНР %"];
     var names = ["Мужчины","Не ЦА возр.","Банкрот/просроч.","Из СНГ","Не оставлял заявку","Недозвон","Отказ от платн.","Жесткий негатив","Возраж.отказ","Без обучения","Дубль","Не понимает по-русски","Уже наша ученица"];
     var headers = base.slice(); names.forEach(function(n){ headers.push(n, "CV из ЗНР %"); }); 
     
@@ -1415,7 +1695,7 @@ function exportMarketingExcel() {
     
     marketingExportStore.forEach(function(row) { 
         var er = [row.tag, row.prislo, row.obrab, row.nazn, row.cvNazn, row.doshlo, row.cvDoshlo, row.znr, row.cvZnr]; 
-        row.reasonsRaw.forEach(function(num){ er.push(num, row.znrNum ? ((num / row.znrNum) * 100).toFixed(2) + "%" : "0.00%"); }); 
+        row.reasonsRaw.forEach(function(num){ er.push(num, row.znrNum ? ((num / row.znrNum) * 100).toFixed(2) + "%" : "0,00%"); }); 
         aoa.push(er); 
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Маркетинг"); 
@@ -1435,14 +1715,20 @@ function initMarketing() {
         readDataFile(f, true).then(function(data){ 
             rawMarketingCache = data; 
             document.getElementById("marketingControls").style.display = "flex"; 
+            populateDateInputsFromCache(data, "mktDateFrom", "mktDateTo");
             
             var dr = getGlobalDateRange(data, true);
-            document.getElementById("fileDateRangeMarketing").textContent = dr ? ("Период: " + dr) : "";
+            document.getElementById("fileDateRangeMarketing").textContent = dr ? ("Период файла: " + dr) : "";
             
             if(document.getElementById("utmTagsInput").value.trim() === "") {
                  document.getElementById("marketingAutoBtn").click();
             }
         }).catch(function(err){ showToast("Ошибка чтения: " + err.message, 'err'); }); 
+    });
+
+    document.getElementById("mktDateReset").addEventListener("click", function() {
+        populateDateInputsFromCache(rawMarketingCache, "mktDateFrom", "mktDateTo");
+        if (marketingExportStore.length) runMarketingAnalytics();
     });
     
     document.getElementById("marketingAutoBtn").addEventListener("click", function() {
@@ -1470,12 +1756,20 @@ function initMarketing() {
 
     document.getElementById("marketingCalcBtn").addEventListener("click", runMarketingAnalytics); 
     document.getElementById("exportMarketingBtn").addEventListener("click", exportMarketingExcel);
+
+    wireTableSort("marketingTable", function(key, isAsc) {
+        marketingExportStore.sort(function(a, b) {
+            if (key === "tag") return isAsc ? a.tag.localeCompare(b.tag) : b.tag.localeCompare(a.tag);
+            return isAsc ? (a[key] - b[key]) : (b[key] - a[key]);
+        });
+        renderMarketingTableRows();
+    });
 }
 
 /* ============================================================
-   ВКЛАДКА 4: ДОХОДИМОСТЬ
+   ВКЛАДКА 4: ДОХОДИМОСТЬ (БЕЗ ОБЩЕЙ ПЛАШКИ НАД СПИСКОМ)
    ============================================================ */
-var attendanceStatsStore = null;
+var attendanceStatsStore = null, attendanceUnassignedStore = [];
 
 function processAttendanceFiles() {
     var fLeads = document.getElementById("fileLeads").files[0];
@@ -1488,9 +1782,19 @@ function processAttendanceFiles() {
     
     document.getElementById("attendanceLoading").style.display = "block"; 
     document.getElementById("attendanceTableCard").style.display = "none";
+
     var stats = {}; 
+    var unassignedMap = {};
     for (var g in groups) {
         groups[g].forEach(function(name){ stats[normalizeString(name)] = { name: name, leads: 0, appt: 0, dia: 0, revenue: 0 }; });
+    }
+
+    function getTargetBucket(rawName) {
+        var mk = normalizeString(rawName);
+        if (!mk) return null;
+        if (stats[mk]) return stats[mk];
+        if (!unassignedMap[mk]) unassignedMap[mk] = { name: String(rawName).trim(), leads: 0, appt: 0, dia: 0, revenue: 0 };
+        return unassignedMap[mk];
     }
     
     var isWin = document.getElementById("win1251Attendance").checked;
@@ -1499,24 +1803,24 @@ function processAttendanceFiles() {
         var leadsData = arr[0], apptData = arr[1], diaData = arr[2];
         
         if (leadsData.length) { 
-            var col = findColumnName(leadsData[0], "1line Первый звонок кто"); 
-            if (col) leadsData.forEach(function(row){ if (row[col]) { var mk = normalizeString(row[col]); if (stats[mk]) stats[mk].leads++; } }); 
+            var col = findColumnName(leadsData[0], "1line Первый звонок кто") || findColumnName(leadsData[0], "первый звонок кто"); 
+            if (col) leadsData.forEach(function(row){ if (row[col]) { var b = getTargetBucket(row[col]); if (b) b.leads++; } }); 
         }
         if (apptData.length) { 
-            var col2 = findColumnName(apptData[0], "1line Кем передано в ОП"); 
-            if (col2) apptData.forEach(function(row){ if (row[col2]) { var mk = normalizeString(row[col2]); if (stats[mk]) stats[mk].appt++; } }); 
+            var col2 = findColumnName(apptData[0], "1line Кем передано в ОП") || findColumnName(apptData[0], "кем передано"); 
+            if (col2) apptData.forEach(function(row){ if (row[col2]) { var b = getTargetBucket(row[col2]); if (b) b.appt++; } }); 
         }
         if (diaData.length) { 
-            var col3 = findColumnName(diaData[0], "1line Кем передано в ОП"); 
-            var revCol = findColumnName(diaData[0], "Оплачено, руб"); 
+            var col3 = findColumnName(diaData[0], "1line Кем передано в ОП") || findColumnName(diaData[0], "кем передано"); 
+            var revCol = findColumnName(diaData[0], "Оплачено, руб") || findColumnName(diaData[0], "оплачено"); 
             if (col3) diaData.forEach(function(row){ 
                 if (row[col3]) { 
-                    var mk = normalizeString(row[col3]); 
-                    if (stats[mk]) { 
-                        stats[mk].dia++; 
+                    var b = getTargetBucket(row[col3]); 
+                    if (b) { 
+                        b.dia++; 
                         if (revCol && row[revCol]) { 
                             var v = parseFloat(String(row[revCol]).replace(/\s/g, "").replace(",", ".")); 
-                            if (!isNaN(v)) stats[mk].revenue += v; 
+                            if (!isNaN(v)) b.revenue += v; 
                         } 
                     } 
                 } 
@@ -1524,7 +1828,11 @@ function processAttendanceFiles() {
         }
         
         attendanceStatsStore = stats; 
-        renderAttendanceTable(stats, groups);
+        attendanceUnassignedStore = Object.keys(unassignedMap).map(function(k){ return unassignedMap[k]; }).filter(function(u){
+            return u.leads > 0 || u.appt > 0 || u.dia > 0 || u.revenue > 0;
+        });
+
+        renderAttendanceTable(stats, groups, attendanceUnassignedStore);
     }).catch(function(err){ 
         console.error(err); showToast("Ошибка обработки: " + err.message, 'err'); 
     }).then(function(){ 
@@ -1546,14 +1854,15 @@ function attendanceRow(name, leads, appt, dia, revenue, isTotal, cssClass) {
     var fv = function(v){ return (v === 0 ? "0" : v); }; 
     var fm = function(v){ return (v === 0 ? "0" : v.toLocaleString("ru-RU")); };
     
-    return "<tr class='" + (cssClass || "") + "'><td>" + name + "</td><td>" + fv(appt) + "</td><td>" + fv(dia) + "</td><td>" + cvDiaHtml + "</td><td>" + fv(leads) + "</td><td>" + cvMpvlHtml + "</td><td>" + cvApptHtml + "</td><td style='font-weight:700;color:var(--theme-accent)'>" + fm(revenue) + "</td></tr>";
+    return "<tr class='" + (cssClass || "") + "'><td>" + escAttr(name) + "</td><td>" + fv(appt) + "</td><td>" + fv(dia) + "</td><td>" + cvDiaHtml + "</td><td>" + fv(leads) + "</td><td>" + cvMpvlHtml + "</td><td>" + cvApptHtml + "</td><td style='font-weight:700;color:var(--theme-accent)'>" + fm(revenue) + "</td></tr>";
 }
 
-function renderAttendanceTable(stats, groups) {
+function renderAttendanceTable(stats, groups, unassignedList) {
     var html = "<table><thead><tr><th>Менеджер</th><th>Назначено</th><th>Проведено ДИА</th><th>CV назн/проведено</th><th>Всего лидов</th><th>КВ МПВЛ</th><th>КВ лид→назнач</th><th>Оплачено, руб</th></tr></thead><tbody>";
     var grand = { leads: 0, appt: 0, dia: 0, revenue: 0 };
+    
     for (var g in groups) { 
-        html += "<tr><td colspan='8' class='group-header'>" + g + "</td></tr>"; 
+        html += "<tr><td colspan='8' class='group-header'>" + escAttr(g) + "</td></tr>"; 
         var gt = { leads: 0, appt: 0, dia: 0, revenue: 0 };
         groups[g].forEach(function(name){ 
             var d = stats[normalizeString(name)]; gt.leads += d.leads; gt.appt += d.appt; gt.dia += d.dia; gt.revenue += d.revenue; 
@@ -1562,6 +1871,18 @@ function renderAttendanceTable(stats, groups) {
         grand.leads += gt.leads; grand.appt += gt.appt; grand.dia += gt.dia; grand.revenue += gt.revenue; 
         html += attendanceRow("ИТОГО " + g, gt.leads, gt.appt, gt.dia, gt.revenue, true, "group-total"); 
     }
+
+    if (unassignedList && unassignedList.length > 0) {
+        html += "<tr class='unassigned-row'><td colspan='8' class='group-header'>⚠️ НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ (" + unassignedList.length + ")</td></tr>";
+        var ut = { leads: 0, appt: 0, dia: 0, revenue: 0 };
+        unassignedList.forEach(function(d) {
+            ut.leads += d.leads; ut.appt += d.appt; ut.dia += d.dia; ut.revenue += d.revenue;
+            html += attendanceRow(d.name, d.leads, d.appt, d.dia, d.revenue, false, "");
+        });
+        grand.leads += ut.leads; grand.appt += ut.appt; grand.dia += ut.dia; grand.revenue += ut.revenue;
+        html += attendanceRow("ИТОГО НЕ РАСПРЕДЕЛЕННЫЕ", ut.leads, ut.appt, ut.dia, ut.revenue, true, "group-total");
+    }
+
     html += attendanceRow("ИТОГО ПО ВСЕМ ГРУППАМ", grand.leads, grand.appt, grand.dia, grand.revenue, true, "grand-total"); 
     html += "</tbody></table>"; 
     document.getElementById("attendanceTableContainer").innerHTML = html;
@@ -1581,6 +1902,16 @@ function exportAttendanceExcel() {
         gt.l += gr.l; gt.a += gr.a; gt.d += gr.d; gt.r += gr.r;
         aoa.push(["ИТОГО " + g, gr.a, gr.d, gr.a > 0 ? fmtPct(gr.d / gr.a * 100) : "0,00%", gr.l, gr.l > 0 ? fmtPct(gr.d / gr.l * 100) : "0,00%", gr.l > 0 ? fmtPct(gr.a / gr.l * 100) : "0,00%", gr.r]); aoa.push([]); 
     }
+    if (attendanceUnassignedStore.length) {
+        aoa.push(["НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ", "", "", "", "", "", "", ""]);
+        var ur = { l: 0, a: 0, d: 0, r: 0 };
+        attendanceUnassignedStore.forEach(function(data) {
+            ur.l += data.leads; ur.a += data.appt; ur.d += data.dia; ur.r += data.revenue;
+            aoa.push([data.name, data.appt, data.dia, data.appt > 0 ? fmtPct(data.dia / data.appt * 100) : "0,00%", data.leads, data.leads > 0 ? fmtPct(data.dia / data.leads * 100) : "0,00%", data.leads > 0 ? fmtPct(data.appt / data.leads * 100) : "0,00%", data.revenue]);
+        });
+        gt.l += ur.l; gt.a += ur.a; gt.d += ur.d; gt.r += ur.r;
+        aoa.push(["ИТОГО НЕ РАСПРЕДЕЛЕННЫЕ", ur.a, ur.d, ur.a > 0 ? fmtPct(ur.d / ur.a * 100) : "0,00%", ur.l, ur.l > 0 ? fmtPct(ur.d / ur.l * 100) : "0,00%", ur.l > 0 ? fmtPct(ur.a / ur.l * 100) : "0,00%", ur.r]); aoa.push([]);
+    }
     aoa.push(["ИТОГО ПО ВСЕМ", gt.a, gt.d, gt.a > 0 ? fmtPct(gt.d / gt.a * 100) : "0,00%", gt.l, gt.l > 0 ? fmtPct(gt.d / gt.l * 100) : "0,00%", gt.l > 0 ? fmtPct(gt.a / gt.l * 100) : "0,00%", gt.r]);
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Доходимость"); XLSX.writeFile(wb, "Доходимость_ОП_" + new Date().toISOString().slice(0, 10) + ".xlsx");
 }
@@ -1596,9 +1927,9 @@ function initAttendance() {
 }
 
 /* ============================================================
-   ВКЛАДКА 5: ТРАФИК МПЛ (С УМНЫМ ПОИСКОМ)
+   ВКЛАДКА 5: ТРАФИК МПЛ (БЕЗ ОБЩЕЙ ПЛАШКИ НАД СПИСКОМ)
    ============================================================ */
-var trafficStatsStore = {}, trafficSortedTags = [], globalTrafficRawCache = [];
+var trafficStatsStore = {}, trafficSortedTags = [], globalTrafficRawCache = [], trafficUnassignedNames = {};
 
 function renderTrafficView() {
     var query = document.getElementById("trafficManagerSearch").value.trim().toLowerCase();
@@ -1612,19 +1943,16 @@ function renderTrafficView() {
         if (!finalHtml) finalHtml = "<div style='padding:20px; text-align:center;'>Нет данных для отображения</div>";
         container.innerHTML = finalHtml;
     } else {
-        var matchedManagers = {};
-        var groups = appState.teamGroups;
-        for (var g in groups) {
-            groups[g].forEach(function(name) {
-                if (name.toLowerCase().indexOf(query) !== -1) {
-                    matchedManagers[normalizeString(name)] = { name: name, group: g };
-                }
-            });
+        var matchedManagers = getKnownManagersMap();
+        for (var umk in trafficUnassignedNames) {
+            matchedManagers[umk] = { name: trafficUnassignedNames[umk], group: "Не распределены" };
         }
 
         var finalHtml = "";
         for (var mk in matchedManagers) {
             var mgrObj = matchedManagers[mk];
+            if (mgrObj.name.toLowerCase().indexOf(query) === -1) continue;
+
             var mgrRowsHtml = "";
             var totalLeads = 0, totalAppt = 0, totalArr = 0;
             var hasData = false;
@@ -1644,8 +1972,8 @@ function renderTrafficView() {
             if (hasData) {
                 mgrRowsHtml += trafficManagerRow("ИТОГО", totalLeads, totalAppt, totalArr, true);
                 finalHtml += "<div class='table-card table-scroll analytics-table-wrap' style='margin-bottom:22px'>" +
-                             "<div style='background:linear-gradient(135deg,var(--theme-btn-g1),var(--theme-btn-g2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px'>👤 МЕНЕДЖЕР: " + mgrObj.name + " <span style='opacity:0.8; font-weight:500'>(" + mgrObj.group + ")</span></div>" +
-                             "<table><thead><tr><th style='text-align:left'>UTM Метка</th><th>Взято в работу</th><th>Назначено</th><th>CV назн/обраб</th><th>Дошло</th><th>CV дошло/назн</th></tr></thead><tbody>" +
+                             "<div style='background:linear-gradient(135deg,var(--theme-btn-g1),var(--theme-btn-g2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px'>👤 МЕНЕДЖЕР: " + escAttr(mgrObj.name) + " <span style='opacity:0.8; font-weight:500'>(" + escAttr(mgrObj.group) + ")</span></div>" +
+                             "<table><thead><tr><th style='text-align:left'>UTM Метка</th><th>Взято в работу</th><th>Назначено ДВД</th><th>CV назн/обраб</th><th>Дошло</th><th>CV дошло/назн</th></tr></thead><tbody>" +
                              mgrRowsHtml + "</tbody></table></div>";
             }
         }
@@ -1657,7 +1985,7 @@ function renderTrafficView() {
 
 function processTrafficFiles() {
     var fTraffic = document.getElementById("fileTraffic").files[0];
-    if (!fTraffic) { showToast("Загрузите файл базы сделок", 'err'); return; }
+    if (!fTraffic && !globalTrafficRawCache.length) { showToast("Загрузите файл базы сделок", 'err'); return; }
     
     var groups = appState.teamGroups; 
     if (!groups || Object.keys(groups).length === 0) { showToast("Сначала добавьте команды во вкладке «Настройки»", 'err'); return; }
@@ -1668,35 +1996,58 @@ function processTrafficFiles() {
     document.getElementById("trafficLoading").style.display = "block"; 
     document.getElementById("trafficTableCard").style.display = "none";
     document.getElementById("trafficTableContainer").innerHTML = ""; 
-    document.getElementById("trafficLogText").textContent = "⏳ Чтение файла...";
+    document.getElementById("trafficLogText").textContent = "⏳ Расчет трафика...";
+
+    var loadPromise = globalTrafficRawCache.length ? Promise.resolve(globalTrafficRawCache) : readDataFile(fTraffic, isWin);
     
-    readDataFile(fTraffic, isWin).then(function(data) {
+    loadPromise.then(function(data) {
         globalTrafficRawCache = data;
+        var activeRows = filterRowsByDateInputs(data, "trfDateFrom", "trfDateTo");
+        var hasDiaCols = checkHasDiaDateColumns(activeRows[0] || data[0]);
+        var knownMap = getKnownManagersMap();
+
         var master = {};
+        trafficUnassignedNames = {};
+
+        function ensureManagerSlot(utm, rawName) {
+            var mk = normalizeString(rawName);
+            if (!mk) return null;
+            if (!master[utm][mk]) {
+                var displayName = knownMap[mk] ? knownMap[mk].name : String(rawName).trim();
+                master[utm][mk] = { name: displayName, leads: 0, appt: 0, arrived: 0, unassigned: !knownMap[mk] };
+                if (!knownMap[mk]) trafficUnassignedNames[mk] = displayName;
+            }
+            return master[utm][mk];
+        }
         
-        data.forEach(function(row) {
+        activeRows.forEach(function(row) {
             var utmRaw = getFieldValue(row, chosenCol);
             if (utmRaw && utmRaw !== "0" && String(utmRaw).toLowerCase() !== "undefined") {
                 var utm = String(utmRaw).trim();
                 if (!master[utm]) { 
                     master[utm] = {}; 
                     for (var g in groups) {
-                        groups[g].forEach(function(name){ master[utm][normalizeString(name)] = { name: name, leads: 0, appt: 0, arrived: 0 }; });
+                        groups[g].forEach(function(name){ master[utm][normalizeString(name)] = { name: name, leads: 0, appt: 0, arrived: 0, unassigned: false }; });
                     } 
                 }
                 
                 var fstCall = getFieldValue(row, "первый звонок кто");
-                var passedOP = getFieldValue(row, "кем передано");
+                var passedOP = getFieldValue(row, "1line кем передано в оп") || getFieldValue(row, "кем передано");
                 var diaProv = getFieldValue(row, "диа проведена");
+                var assigned = isAssignedDvd(row, hasDiaCols);
                 
-                var mkL = fstCall && String(fstCall).trim() !== "" ? normalizeString(fstCall) : null;
-                var mkA = passedOP && String(passedOP).trim() !== "" ? normalizeString(passedOP) : null;
-                
-                if (mkL && master[utm] && master[utm][mkL]) { master[utm][mkL].leads++; }
-                if (mkA && master[utm] && master[utm][mkA]) { master[utm][mkA].appt++; }
-                var isDoshlo = diaProv && String(diaProv).trim() !== "";
-                if (isDoshlo) {
-                    if (mkA && master[utm] && master[utm][mkA]) { master[utm][mkA].arrived++; }
+                if (fstCall && String(fstCall).trim() !== "") {
+                    var slotL = ensureManagerSlot(utm, fstCall);
+                    if (slotL) { slotL.leads++; }
+                }
+                if (assigned && passedOP) {
+                    var slotA = ensureManagerSlot(utm, passedOP);
+                    if (slotA) {
+                        slotA.appt++;
+                        if (diaProv && String(diaProv).trim() !== "") {
+                            slotA.arrived++;
+                        }
+                    }
                 }
             }
         });
@@ -1718,7 +2069,7 @@ function processTrafficFiles() {
             trafficSortedTags.push(item.tag); trafficStatsStore[item.tag] = item.data; 
         });
         
-        document.getElementById("trafficLogText").textContent = "✅ Обработано меток: " + tagTotals.length; 
+        document.getElementById("trafficLogText").textContent = "✅ Меток: " + tagTotals.length + " | Строк в периоде: " + activeRows.length + (hasDiaCols ? " | ДВД: с датой ДИА" : ""); 
         renderTrafficView();
     }).catch(function(err){ 
         console.error(err); showToast("Ошибка обработки: " + err.message, 'err'); 
@@ -1729,7 +2080,7 @@ function processTrafficFiles() {
 }
 
 function trafficTagTable(tag, stats, groups) {
-    var html = "<div class='table-card table-scroll analytics-table-wrap' style='margin-bottom:22px'><div style='background:linear-gradient(135deg,var(--theme-btn-g1),var(--theme-btn-g2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px'>🦋 МЕТКА: " + tag + "</div><table><thead><tr><th style='text-align:left'>Менеджер</th><th>Взято в работу</th><th>Назначено</th><th>CV назн/обраб</th><th>Дошло</th><th>CV дошло/назн</th></tr></thead><tbody>";
+    var html = "<div class='table-card table-scroll analytics-table-wrap' style='margin-bottom:22px'><div style='background:linear-gradient(135deg,var(--theme-btn-g1),var(--theme-btn-g2));color:#fff;padding:13px 18px;font-weight:700;font-size:15px'>🦋 МЕТКА: " + escAttr(tag) + "</div><table><thead><tr><th style='text-align:left'>Менеджер</th><th>Взято в работу</th><th>Назначено ДВД</th><th>CV назн/обраб</th><th>Дошло</th><th>CV дошло/назн</th></tr></thead><tbody>";
     var tagTotal = { leads: 0, appt: 0, arrived: 0 };
     
     for (var g in groups) { 
@@ -1743,9 +2094,23 @@ function trafficTagTable(tag, stats, groups) {
             } 
         });
         if (has) { 
-            html += "<tr class='group-header'><td colspan='6' style='font-size:12px'>" + g + "</td></tr>" + groupHtml + trafficRow("Итого " + g, gt.leads, gt.appt, gt.arrived, true, false); 
+            html += "<tr class='group-header'><td colspan='6' style='font-size:12px'>" + escAttr(g) + "</td></tr>" + groupHtml + trafficRow("Итого " + g, gt.leads, gt.appt, gt.arrived, true, false); 
             tagTotal.leads += gt.leads; tagTotal.appt += gt.appt; tagTotal.arrived += gt.arrived; 
         } 
+    }
+
+    var unHtml = "", ut = { leads: 0, appt: 0, arrived: 0 }, hasUn = false;
+    for (var umk in trafficUnassignedNames) {
+        var ud = stats[umk];
+        if (ud && (ud.leads > 0 || ud.appt > 0 || ud.arrived > 0)) {
+            ut.leads += ud.leads; ut.appt += ud.appt; ut.arrived += ud.arrived;
+            unHtml += trafficRow(ud.name, ud.leads, ud.appt, ud.arrived, false, false);
+            hasUn = true;
+        }
+    }
+    if (hasUn) {
+        html += "<tr class='group-header unassigned-row'><td colspan='6' style='font-size:12px'>⚠️ НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ</td></tr>" + unHtml + trafficRow("Итого не распределённые", ut.leads, ut.appt, ut.arrived, true, false);
+        tagTotal.leads += ut.leads; tagTotal.appt += ut.appt; tagTotal.arrived += ut.arrived;
     }
     
     html += trafficRow("ИТОГО ПО МЕТКЕ", tagTotal.leads, tagTotal.appt, tagTotal.arrived, false, true) + "</tbody></table></div>"; 
@@ -1763,7 +2128,7 @@ function trafficRow(name, leads, appt, arrived, isGroupTotal, isGrandTotal) {
     var style = isGrandTotal ? "background:var(--theme-mid);font-weight:800;" : (isGroupTotal ? "font-weight:800;background:var(--theme-surface-tint);" : "font-weight:500;");
     var fv = function(v){ return (v === 0 && !isGroupTotal && !isGrandTotal) ? "0" : v; }; 
     
-    return "<tr style='" + style + "'><td style='text-align:left; font-weight:700'>" + name + "</td><td>" + fv(leads) + "</td><td>" + fv(appt) + "</td><td>" + cvNHtml + "</td><td>" + fv(arrived) + "</td><td>" + cvAHtml + "</td></tr>";
+    return "<tr style='" + style + "'><td style='text-align:left; font-weight:700'>" + escAttr(name) + "</td><td>" + fv(leads) + "</td><td>" + fv(appt) + "</td><td>" + cvNHtml + "</td><td>" + fv(arrived) + "</td><td>" + cvAHtml + "</td></tr>";
 }
 
 function trafficManagerRow(tagName, leads, appt, arrived, isTotal) {
@@ -1777,35 +2142,28 @@ function trafficManagerRow(tagName, leads, appt, arrived, isTotal) {
     var style = isTotal ? "background:var(--theme-surface-tint);font-weight:900;" : "font-weight:500;";
     var fv = function(v){ return (v === 0 && !isTotal) ? "0" : v; }; 
     
-    return "<tr style='" + style + "'><td style='text-align:left; font-weight:700; color:var(--theme-accent)'>" + tagName + "</td><td>" + fv(leads) + "</td><td>" + fv(appt) + "</td><td>" + cvNHtml + "</td><td>" + fv(arrived) + "</td><td>" + cvAHtml + "</td></tr>";
+    return "<tr style='" + style + "'><td style='text-align:left; font-weight:700; color:var(--theme-accent)'>" + escAttr(tagName) + "</td><td>" + fv(leads) + "</td><td>" + fv(appt) + "</td><td>" + cvNHtml + "</td><td>" + fv(arrived) + "</td><td>" + cvAHtml + "</td></tr>";
 }
 
 function exportTrafficExcel() {
     if (!trafficSortedTags.length) { showToast("Сначала рассчитайте трафик", 'err'); return; }
     var wb = XLSX.utils.book_new(); 
     var query = document.getElementById("trafficManagerSearch").value.trim().toLowerCase();
-    
     var dateRange = getGlobalDateRange(globalTrafficRawCache, false);
     
     if (query) {
         var aoa = [
             ["Период выгрузки:", dateRange],
             [],
-            ["МЕНЕДЖЕР", "UTM Метка", "Взято в работу", "Назначено", "CV назн/обраб", "Дошло", "CV дошло/назн"]
+            ["МЕНЕДЖЕР", "UTM Метка", "Взято в работу", "Назначено ДВД", "CV назн/обраб", "Дошло", "CV дошло/назн"]
         ];
-        var matchedManagers = {};
-        var groups = appState.teamGroups;
-        for (var g in groups) {
-            groups[g].forEach(function(name) {
-                if (name.toLowerCase().indexOf(query) !== -1) matchedManagers[normalizeString(name)] = { name: name, group: g };
-            });
-        }
+        var matchedManagers = getKnownManagersMap();
+        for (var umk in trafficUnassignedNames) matchedManagers[umk] = { name: trafficUnassignedNames[umk], group: "Не распределены" };
 
         for (var mk in matchedManagers) {
             var mgrObj = matchedManagers[mk];
-            var totalLeads = 0, totalAppt = 0, totalArr = 0;
-            var hasData = false;
-            var mgrRows = [];
+            if (mgrObj.name.toLowerCase().indexOf(query) === -1) continue;
+            var totalLeads = 0, totalAppt = 0, totalArr = 0, hasData = false, mgrRows = [];
 
             trafficSortedTags.forEach(function(tag) {
                 var stats = trafficStatsStore[tag];
@@ -1831,7 +2189,7 @@ function exportTrafficExcel() {
         var aoa = [["Период выгрузки:", dateRange], []];
         var groups = appState.teamGroups;
         trafficSortedTags.forEach(function(tag) { 
-            aoa.push(["МЕТКА: " + tag]); aoa.push(["Менеджер","Взято в работу","Назначено","CV назн/обраб","Дошло","CV дошло/назн"]);
+            aoa.push(["МЕТКА: " + tag]); aoa.push(["Менеджер","Взято в работу","Назначено ДВД","CV назн/обраб","Дошло","CV дошло/назн"]);
             var tagTotal = { leads: 0, appt: 0, arrived: 0 }; var stats = trafficStatsStore[tag];
             for (var g in groups) { 
                 var rows = [], gt = { leads: 0, appt: 0, arrived: 0 };
@@ -1846,6 +2204,18 @@ function exportTrafficExcel() {
                     aoa.push([g, "", "", "", "", ""]); rows.forEach(function(rw){ aoa.push(rw); }); tagTotal.leads += gt.leads; tagTotal.appt += gt.appt; tagTotal.arrived += gt.arrived;
                     aoa.push(["ИТОГО " + g, gt.leads, gt.appt, gt.leads > 0 ? fmtPct(gt.appt / gt.leads * 100) : "0,00%", gt.arrived, gt.appt > 0 ? fmtPct(gt.arrived / gt.appt * 100) : "0,00%"]); aoa.push([]); 
                 } 
+            }
+            var uRows = [], ut = { leads: 0, appt: 0, arrived: 0 };
+            for (var umk in trafficUnassignedNames) {
+                var ud = stats[umk];
+                if (ud && (ud.leads > 0 || ud.appt > 0 || ud.arrived > 0)) {
+                    ut.leads += ud.leads; ut.appt += ud.appt; ut.arrived += ud.arrived;
+                    uRows.push([ud.name, ud.leads || 0, ud.appt || 0, ud.leads > 0 ? fmtPct(ud.appt / ud.leads * 100) : "0,00%", ud.arrived || 0, ud.appt > 0 ? fmtPct(ud.arrived / ud.appt * 100) : "0,00%"]);
+                }
+            }
+            if (uRows.length) {
+                aoa.push(["НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ", "", "", "", "", ""]); uRows.forEach(function(rw){ aoa.push(rw); }); tagTotal.leads += ut.leads; tagTotal.appt += ut.appt; tagTotal.arrived += ut.arrived;
+                aoa.push(["ИТОГО НЕ РАСПРЕДЕЛЕННЫЕ", ut.leads, ut.appt, ut.leads > 0 ? fmtPct(ut.appt / ut.leads * 100) : "0,00%", ut.arrived, ut.appt > 0 ? fmtPct(ut.arrived / ut.appt * 100) : "0,00%"]); aoa.push([]);
             }
             aoa.push(["ИТОГО ПО МЕТКЕ", tagTotal.leads, tagTotal.appt, tagTotal.leads > 0 ? fmtPct(tagTotal.appt / tagTotal.leads * 100) : "0,00%", tagTotal.arrived, tagTotal.appt > 0 ? fmtPct(tagTotal.arrived / tagTotal.appt * 100) : "0,00%"]); aoa.push([]); aoa.push([]); 
         });
@@ -1865,9 +2235,15 @@ function initTraffic() {
         var isWin = document.getElementById("win1251Traffic").checked;
         readDataFile(f, isWin).then(function(data){ 
             globalTrafficRawCache = data; 
+            populateDateInputsFromCache(data, "trfDateFrom", "trfDateTo");
             var dr = getGlobalDateRange(data, true);
-            document.getElementById("fileDateRangeTraffic").textContent = dr ? ("Период: " + dr) : "";
+            document.getElementById("fileDateRangeTraffic").textContent = dr ? ("Период файла: " + dr) : "";
         }).catch(function(err){ showToast("Ошибка чтения: " + err.message, 'err'); }); 
+    });
+
+    document.getElementById("trfDateReset").addEventListener("click", function() {
+        populateDateInputsFromCache(globalTrafficRawCache, "trfDateFrom", "trfDateTo");
+        if (trafficSortedTags.length) processTrafficFiles();
     });
 
     var btn = document.getElementById("trafficCalcBtn");
@@ -1884,11 +2260,12 @@ function initTraffic() {
 }
 
 /* ============================================================
-   ВКЛАДКА 6: ЛИДЫ МПЛ
+   ВКЛАДКА 6: ЛИДЫ МПЛ (ТОП/АНТИТОП + БЛОК "НОВЫЙ ЛИД" + ГРУППЫ)
    ============================================================ */
 var rawMplLeadsCache = [];
 var mplLeadsExportStore = [];
 var globalMplMgrData = {};
+var globalNewLeadsStore = { byDate: {}, allDates: {}, sortedDates: [], selectedDate: "ALL" };
 
 function runMplLeadsAnalytics() {
     if (!rawMplLeadsCache.length) return;
@@ -1900,12 +2277,24 @@ function runMplLeadsAnalytics() {
     
     document.getElementById("mplLeadsLoading").style.display = "block"; 
     document.getElementById("mplLeadsBoard").style.display = "none";
+    document.getElementById("statsBarMplLeads").style.display = "none";
+    document.getElementById("mplNewLeadsPanel").style.display = "none";
+
     globalMplMgrData = {};
+    globalNewLeadsStore = { byDate: {}, allDates: {}, sortedDates: [], selectedDate: "ALL" };
+
+    var activeRows = filterRowsByDateInputs(rawMplLeadsCache, "mplDateFrom", "mplDateTo");
+    var hasDiaCols = checkHasDiaDateColumns(activeRows[0] || rawMplLeadsCache[0]);
+    var knownMap = getKnownManagersMap();
     
-    rawMplLeadsCache.forEach(function(row) {
+    activeRows.forEach(function(row) {
         var fst = getFieldValue(row, "первый звонок кто");
-        var appt = getFieldValue(row, "кем передано в оп") || getFieldValue(row, "кем передано");
+        var resp = getFieldValue(row, "ответственный");
+        var appt = getFieldValue(row, "1line кем передано в оп") || getFieldValue(row, "кем передано");
+        var assigned = isAssignedDvd(row, hasDiaCols);
         var rawDate = getFieldValue(row, "дата создани") || getFieldValue(row, "дата");
+        var stageRaw = String(getFieldValue(row, "стадия сделки") || getFieldValue(row, "стадия") || "").trim();
+        var stageUpper = stageRaw.toUpperCase();
         
         var dateStr = "Не указана";
         if (rawDate) {
@@ -1913,25 +2302,30 @@ function runMplLeadsAnalytics() {
             if (p[0]) dateStr = p[0];
         }
         
-        var mkFst = fst ? normalizeString(fst) : null;
-        var mkAppt = appt ? normalizeString(appt) : null;
+        // «Касание» — первое действие по сделке: кто первым её изменил,
+        // а если поле не заполнено — кто первым позвонил.
+        var firstChange = getFieldValue(row, "1line первое изменение кто");
+        var touchWho = (firstChange && String(firstChange).trim() !== "") ? firstChange : fst;
+
+        var mkFst = fst && String(fst).trim() !== "" ? normalizeString(fst) : null;
+        var mkAppt = (assigned && appt && String(appt).trim() !== "") ? normalizeString(appt) : null;
+        var mkTouch = touchWho && String(touchWho).trim() !== "" ? normalizeString(touchWho) : null;
         
-        function initMgr(mk) {
-            if(!globalMplMgrData[mk]) globalMplMgrData[mk] = { leads:0, appt:0, stages:{}, reasons:{}, dates:{} };
+        function initMgr(mk, rawDisplay) {
+            if(!globalMplMgrData[mk]) globalMplMgrData[mk] = { displayName: String(rawDisplay).trim(), leads:0, appt:0, touch:0, stages:{}, reasons:{}, dates:{} };
         }
         function initDate(mk, dt) {
-            if(!globalMplMgrData[mk].dates[dt]) globalMplMgrData[mk].dates[dt] = { leads:0, appt:0, stages:{}, reasons:{} };
+            if(!globalMplMgrData[mk].dates[dt]) globalMplMgrData[mk].dates[dt] = { leads:0, appt:0, touch:0, stages:{}, reasons:{} };
         }
         
         if (mkFst) {
-            initMgr(mkFst);
+            initMgr(mkFst, fst);
             initDate(mkFst, dateStr);
             
             globalMplMgrData[mkFst].leads++;
             globalMplMgrData[mkFst].dates[dateStr].leads++;
             
-            var stage = String(getFieldValue(row, "стадия сделки") || getFieldValue(row, "стадия") || "").trim();
-            if(stage) stage = stage.charAt(0).toUpperCase() + stage.slice(1).toLowerCase(); 
+            var stage = stageRaw ? (stageRaw.charAt(0).toUpperCase() + stageRaw.slice(1).toLowerCase()) : "";
             var reason = String(getFieldValue(row, "причина закрытия мпл") || getFieldValue(row, "причина закрыт") || "").trim();
             
             if(stage) {
@@ -1945,14 +2339,253 @@ function runMplLeadsAnalytics() {
         }
         
         if (mkAppt) {
-            initMgr(mkAppt);
+            initMgr(mkAppt, appt);
             initDate(mkAppt, dateStr);
             globalMplMgrData[mkAppt].appt++;
             globalMplMgrData[mkAppt].dates[dateStr].appt++;
         }
+
+        // Касание засчитывается один раз на сделку: автору первого изменения
+        // (или первому звонившему, если поле пустое) и назначившему ДВД.
+        var touchKeys = {};
+        if (mkTouch) touchKeys[mkTouch] = String(touchWho).trim();
+        if (mkAppt && !touchKeys[mkAppt]) touchKeys[mkAppt] = String(appt).trim();
+        for (var tmk in touchKeys) {
+            initMgr(tmk, touchKeys[tmk]);
+            initDate(tmk, dateStr);
+            globalMplMgrData[tmk].touch++;
+            globalMplMgrData[tmk].dates[dateStr].touch++;
+        }
+
+        // Сбор сделок в стадии "НОВЫЙ ЛИД"
+        if (stageUpper === "НОВЫЙ ЛИД") {
+            var holderRaw = (resp && String(resp).trim() !== "") ? resp : ((fst && String(fst).trim() !== "") ? fst : "Не назначен");
+            var mkHolder = normalizeString(holderRaw) || "не назначен";
+            var displayHolder = knownMap[mkHolder] ? knownMap[mkHolder].name : String(holderRaw).trim();
+            var groupHolder = knownMap[mkHolder] ? knownMap[mkHolder].group : "Не распределены";
+
+            if (!globalNewLeadsStore.byDate[dateStr]) globalNewLeadsStore.byDate[dateStr] = {};
+            if (!globalNewLeadsStore.byDate[dateStr][mkHolder]) {
+                globalNewLeadsStore.byDate[dateStr][mkHolder] = { name: displayHolder, group: groupHolder, count: 0 };
+            }
+            globalNewLeadsStore.byDate[dateStr][mkHolder].count++;
+
+            if (!globalNewLeadsStore.allDates[mkHolder]) {
+                globalNewLeadsStore.allDates[mkHolder] = { name: displayHolder, group: groupHolder, count: 0 };
+            }
+            globalNewLeadsStore.allDates[mkHolder].count++;
+        }
     });
 
-    renderMplLeadsView();
+    // Сортируем доступные даты для блока "Новый лид"
+    globalNewLeadsStore.sortedDates = Object.keys(globalNewLeadsStore.byDate).sort(function(a, b) {
+        if (a === "Не указана") return 1; if (b === "Не указана") return -1;
+        var pA = a.split('.'); if (pA.length !== 3) return 1;
+        var pB = b.split('.'); if (pB.length !== 3) return -1;
+        return new Date(pB[2], pB[1] - 1, pB[0]) - new Date(pA[2], pA[1] - 1, pA[0]);
+    });
+    globalNewLeadsStore.selectedDate = "ALL";
+
+    renderNewLeadsPanel();
+    renderMplLeadsView(activeRows.length, hasDiaCols);
+}
+
+/* Определение, были ли у менеджера касания по сделкам в указанную дату */
+function getManagerActivityOnDate(mk, dateKey) {
+    var mgr = globalMplMgrData[mk];
+    if (!mgr) return { isWorking: false, activityCount: 0 };
+    if (dateKey === "ALL") {
+        var totalAct = (mgr.touch || 0);
+        return { isWorking: totalAct > 0, activityCount: totalAct };
+    }
+    var dObj = mgr.dates[dateKey];
+    if (!dObj) return { isWorking: false, activityCount: 0 };
+    var dayAct = (dObj.touch || 0);
+    return { isWorking: dayAct > 0, activityCount: dayAct };
+}
+
+/* ------------------------------------------------------------
+   БЛОК «НОВЫЙ ЛИД»: ГРУППИРОВКА ПО КОМАНДАМ + КОПИРОВАНИЕ
+   ------------------------------------------------------------ */
+var NL_GROUP_ORDER = [
+    { label: "Группа Элины", match: /элин/i },
+    { label: "Группа Даши",  match: /даш/i },
+    { label: "Группа Светы", match: /свет/i },
+    { label: "Группа ЦО",    match: /цо/i }
+];
+var NL_UNASSIGNED_LABEL = "Не распределены";
+
+function nlGroupLabel(rawGroup) {
+    var g = String(rawGroup || "").trim();
+    if (!g || /не\s*распредел/i.test(g)) return NL_UNASSIGNED_LABEL;
+    for (var i = 0; i < NL_GROUP_ORDER.length; i++) {
+        if (NL_GROUP_ORDER[i].match.test(g)) return NL_GROUP_ORDER[i].label;
+    }
+    return g;
+}
+
+function nlGroupRank(label) {
+    for (var i = 0; i < NL_GROUP_ORDER.length; i++) {
+        if (NL_GROUP_ORDER[i].label === label) return i;
+    }
+    return (label === NL_UNASSIGNED_LABEL) ? 1000 : 500;
+}
+
+function copyPlainText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-2000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+}
+
+function buildNewLeadsReport() {
+    var st = globalNewLeadsStore.lastRender;
+    if (!st || !st.groups || !st.groups.length) return "";
+
+    var lines = [];
+    lines.push("🆕 Неразобранные сделки в стадии «Новый лид»");
+    lines.push("📅 " + st.dateLabel + " · всего: " + st.total + " · с касаниями: " + st.working);
+    lines.push("🟢 есть касания · ⚪ без касаний");
+    lines.push("");
+
+    st.groups.forEach(function(grp) {
+        lines.push(grp.label + " — " + grp.total + " шт.");
+        grp.rows.forEach(function(r) {
+            lines.push("• " + r.name + " — " + r.count + " шт. " + (r.isWorking ? "🟢" : "⚪"));
+        });
+        lines.push("");
+    });
+
+    return lines.join("\n").replace(/\n+$/, "");
+}
+
+function copyNewLeadsReport() {
+    var text = buildNewLeadsReport();
+    if (!text) { showToast("Нет данных для копирования", "err"); return; }
+    copyPlainText(text).then(function() {
+        showToast("Отчёт скопирован — вставьте его в мессенджер");
+    }).catch(function() {
+        showToast("Браузер не дал скопировать. Выделите таблицу вручную.", "err");
+    });
+}
+
+function renderNewLeadsPanel() {
+    var panel = document.getElementById("mplNewLeadsPanel");
+    var pillsBox = document.getElementById("nlDayPills");
+    var tbody = document.getElementById("nlTableBody");
+    var onlyWorking = document.getElementById("nlOnlyWorkingCheck").checked;
+    var query = document.getElementById("mplLeadsManagerSearch").value.trim().toLowerCase();
+
+    var selDate = globalNewLeadsStore.selectedDate;
+    var bucket = (selDate === "ALL") ? globalNewLeadsStore.allDates : (globalNewLeadsStore.byDate[selDate] || {});
+
+    // Кнопки переключения дней
+    var pillsHtml = '<button class="nl-day-btn ' + (selDate === "ALL" ? "active" : "") + '" onclick="selectNewLeadsDate(\'ALL\')">Все даты</button>';
+    globalNewLeadsStore.sortedDates.forEach(function(dt) {
+        pillsHtml += '<button class="nl-day-btn ' + (selDate === dt ? "active" : "") + '" onclick="selectNewLeadsDate(\'' + escAttr(dt) + '\')">📅 ' + escAttr(dt) + '</button>';
+    });
+    pillsBox.innerHTML = pillsHtml;
+
+    var totalNew = 0;
+    var workingNew = 0;
+    var groupsMap = {};
+    var groupsList = [];
+
+    for (var mk in bucket) {
+        var item = bucket[mk];
+        if (query && item.name.toLowerCase().indexOf(query) === -1) continue;
+
+        var act = getManagerActivityOnDate(mk, selDate);
+        totalNew += item.count;
+        if (act.isWorking) workingNew += item.count;
+        if (onlyWorking && !act.isWorking) continue;
+
+        var label = nlGroupLabel(item.group);
+        if (!groupsMap[label]) {
+            groupsMap[label] = { label: label, rank: nlGroupRank(label), total: 0, rows: [] };
+            groupsList.push(groupsMap[label]);
+        }
+        groupsMap[label].total += item.count;
+        groupsMap[label].rows.push({
+            name: item.name,
+            count: item.count,
+            isWorking: act.isWorking,
+            activityCount: act.activityCount
+        });
+    }
+
+    // Команды — в заданном порядке: Элины → Даши → Светы → ЦО, затем прочие, «Не распределены» в конце
+    groupsList.sort(function(a, b) {
+        return (a.rank - b.rank) || String(a.label).localeCompare(String(b.label), "ru");
+    });
+
+    // Внутри команды: сначала те, кто работал в выбранный день, затем по количеству сделок
+    groupsList.forEach(function(grp) {
+        grp.rows.sort(function(a, b) {
+            if (a.isWorking !== b.isWorking) return a.isWorking ? -1 : 1;
+            return (b.count - a.count) || String(a.name).localeCompare(String(b.name), "ru");
+        });
+    });
+
+    document.getElementById("nlTotalBadge").textContent = "Всего «Новый лид»: " + totalNew;
+    document.getElementById("nlWorkingBadge").textContent = "Сделок с касаниями: " + workingNew;
+
+    if (!groupsList.length) {
+        tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;color:var(--theme-text-sec);padding:16px;'>Нет сделок в стадии «Новый лид» по выбранным условиям</td></tr>";
+    } else {
+        var html = "";
+        groupsList.forEach(function(grp) {
+            var isUnassigned = (grp.label === NL_UNASSIGNED_LABEL);
+            html += "<tr class='nl-group-row" + (isUnassigned ? " is-unassigned" : "") + "'><td colspan='4'><div class='nl-group-head'>" +
+                        "<span class='nl-group-name'>" + (isUnassigned ? "⚠️ " : "👥 ") + escAttr(grp.label) + "</span>" +
+                        "<span class='nl-group-count'>" + grp.rows.length + " чел. · " + grp.total + " шт.</span>" +
+                    "</div></td></tr>";
+            grp.rows.forEach(function(r) {
+                var statusHtml = r.isWorking
+                    ? '<span class="nl-status-badge nl-status-working">🟢 Есть касания</span>'
+                    : '<span class="nl-status-badge nl-status-off">⚪ Без касаний</span>';
+                var actText = r.isWorking ? ("Касаний: " + r.activityCount) : "0 касаний";
+                html += "<tr><td class='cell-name'>" + escAttr(r.name) + "</td>" +
+                    "<td><span class='cv-badge cv-yellow'>" + r.count + " шт.</span></td>" +
+                    "<td style='font-size:12px;color:var(--theme-text-sec)'>" + actText + "</td>" +
+                    "<td>" + statusHtml + "</td></tr>";
+            });
+        });
+        tbody.innerHTML = html;
+    }
+
+    globalNewLeadsStore.lastRender = {
+        dateLabel: (selDate === "ALL") ? "Все даты" : selDate,
+        total: totalNew,
+        working: workingNew,
+        onlyWorking: onlyWorking,
+        groups: groupsList
+    };
+
+    panel.style.display = "block";
+}
+
+function selectNewLeadsDate(dt) {
+    globalNewLeadsStore.selectedDate = dt;
+    renderNewLeadsPanel();
+}
+
+function toggleNewLeadsPanel() {
+    document.getElementById("mplNewLeadsPanel").classList.toggle("open");
 }
 
 function getMgrDateRange(datesObj) {
@@ -1971,15 +2604,18 @@ function getMgrDateRange(datesObj) {
     return "с " + f(min) + " по " + f(max);
 }
 
-function renderMplLeadsView() {
+function renderMplLeadsView(filteredCount, hasDiaCols) {
     var board = document.getElementById("mplLeadsBoard");
     var query = document.getElementById("mplLeadsManagerSearch").value.trim().toLowerCase();
     board.innerHTML = "";
     mplLeadsExportStore = [];
     
     var groups = appState.teamGroups;
+    var knownMap = getKnownManagersMap();
     var th = appState.settings.mplLeads || {};
     var html = "";
+
+    var rankedManagers = [];
     
     function buildDateRowHtml(dateLabel, leads, appt, stagesObj, reasonsObj, th, g, name, isOverall) {
         var cvNum = leads > 0 ? (appt / leads * 100) : 0;
@@ -2022,7 +2658,7 @@ function renderMplLeadsView() {
                     <div class="mpl-numbers" style="min-width: 90px;">
                         <div class="mpl-num-block"><span class="mpl-lbl">Всего лидов</span><span class="mpl-val" style="font-size:13px">${leads}</span></div> 
                         <span class="mpl-arrow" style="margin-top:0">→</span> 
-                        <div class="mpl-num-block"><span class="mpl-lbl">Назначено</span><span class="mpl-val" style="font-size:13px">${appt}</span></div>
+                        <div class="mpl-num-block"><span class="mpl-lbl">Назначено ДВД</span><span class="mpl-val" style="font-size:13px">${appt}</span></div>
                     </div>
                     <div style="width: 75px; display:flex; justify-content:center;">${cvHtml}</div>
                 </div>
@@ -2056,11 +2692,12 @@ function renderMplLeadsView() {
         </div>`;
     }
 
-    for (var g in groups) {
+    function renderGroupSection(groupTitle, memberNames, isUnassigned) {
         var groupHtml = "";
         var activeMgrCount = 0;
+        var grpLeads = 0, grpAppt = 0;
         
-        groups[g].forEach(function(name, index) {
+        memberNames.forEach(function(name) {
             if (query && name.toLowerCase().indexOf(query) === -1) return;
             
             var mk = normalizeString(name);
@@ -2068,15 +2705,21 @@ function renderMplLeadsView() {
             if (!d || (d.leads === 0 && d.appt === 0)) return;
             
             activeMgrCount++;
+            grpLeads += d.leads;
+            grpAppt += d.appt;
             
             var cvNum = d.leads > 0 ? (d.appt / d.leads * 100) : 0;
+            if (d.leads >= 5) {
+                rankedManagers.push({ name: name, group: groupTitle, leads: d.leads, appt: d.appt, cv: cvNum });
+            }
+
             var cvHtml = getCvHtml(cvNum, th.cvNazn);
             var barPct = d.leads > 0 ? Math.min((d.appt / d.leads * 100), 100) : 0;
             
             var dr = getMgrDateRange(d.dates);
             var dateLabel = dr ? "Все даты (" + dr + ")" : "Все даты";
             
-            var datesHtml = buildDateRowHtml(dateLabel, d.leads, d.appt, d.stages, d.reasons, th, g, name, true);
+            var datesHtml = buildDateRowHtml(dateLabel, d.leads, d.appt, d.stages, d.reasons, th, groupTitle, name, true);
             
             var sortedDates = Object.keys(d.dates).filter(function(dt) {
                 return d.dates[dt].leads > 0 || d.dates[dt].appt > 0;
@@ -2092,7 +2735,7 @@ function renderMplLeadsView() {
             if(sortedDates.length > 1) {
                 sortedDates.forEach(function(dt) {
                     var dtObj = d.dates[dt];
-                    datesHtml += buildDateRowHtml(dt, dtObj.leads, dtObj.appt, dtObj.stages, dtObj.reasons, th, g, name, false);
+                    datesHtml += buildDateRowHtml(dt, dtObj.leads, dtObj.appt, dtObj.stages, dtObj.reasons, th, groupTitle, name, false);
                 });
             }
             
@@ -2104,11 +2747,11 @@ function renderMplLeadsView() {
                         <div class="mpl-numbers">
                             <div class="mpl-num-block"><span class="mpl-lbl">Всего лидов</span><span class="mpl-val">${d.leads}</span></div> 
                             <span class="mpl-arrow">→</span> 
-                            <div class="mpl-num-block"><span class="mpl-lbl">Назначено</span><span class="mpl-val">${d.appt}</span></div>
+                            <div class="mpl-num-block"><span class="mpl-lbl">Назначено ДВД</span><span class="mpl-val">${d.appt}</span></div>
                         </div>
                         <div class="mpl-divider">|</div>
                         <div style="width: 85px; display:flex; justify-content:center;">${cvHtml}</div>
-                        <div class="mpl-progress-wrap"><div class="mpl-progress-fill" style="width: ${barPct}%"></div></div>
+                        <div class="mpl-progress-wrap" title="CV: ${fmtPct(cvNum)}"><div class="mpl-progress-fill" style="width: ${barPct}%"></div></div>
                         <div class="expand-icon">+</div>
                     </div>
                 </div>
@@ -2120,11 +2763,16 @@ function renderMplLeadsView() {
         
         if (groupHtml) {
             var openClass = query !== "" ? "open" : ""; 
+            var grpCv = grpLeads > 0 ? (grpAppt / grpLeads * 100) : 0;
+            var headerExtraClass = isUnassigned ? "unassigned-group" : "";
             html += `
             <div class="mpl-group ${openClass}">
-                <div class="mpl-group-header" onclick="toggleMplGroup(this)">
-                    <div class="mpl-group-title">${g}</div>
-                    <div class="mpl-group-count">${activeMgrCount} менеджеров <span class="chevron group-chevron">▼</span></div>
+                <div class="mpl-group-header ${headerExtraClass}" onclick="toggleMplGroup(this)">
+                    <div class="mpl-group-title">${escAttr(groupTitle)}</div>
+                    <div class="mpl-group-meta">
+                        <span class="mpl-group-summary">${grpLeads} → ${grpAppt} · CV ${fmtPct(grpCv)}</span>
+                        <span class="mpl-group-count">${activeMgrCount} чел. <span class="chevron group-chevron">▼</span></span>
+                    </div>
                 </div>
                 <div class="mpl-group-body">
                     ${groupHtml}
@@ -2132,13 +2780,46 @@ function renderMplLeadsView() {
             </div>`;
         }
     }
+
+    for (var g in groups) {
+        renderGroupSection(g, groups[g], false);
+    }
+
+    var unassignedNames = [];
+    for (var mk in globalMplMgrData) {
+        if (!knownMap[mk]) unassignedNames.push(globalMplMgrData[mk].displayName);
+    }
+    if (unassignedNames.length > 0) {
+        renderGroupSection("⚠️ НЕ РАСПРЕДЕЛЕНЫ ПО ГРУППАМ", unassignedNames, true);
+    }
     
     if(!html) html = "<div style='padding:20px; text-align:center;'>Нет данных для отображения</div>";
-    
     board.innerHTML = html;
-    document.getElementById("mplLeadsLogText").textContent = "✅ Обработано записей: " + rawMplLeadsCache.length; 
+
+    // Заполняем 2 карточки плашки: Лучшие и Худшие
+    var bestSorted = rankedManagers.slice().sort(function(a, b) { return b.cv - a.cv || b.appt - a.appt; }).slice(0, 3);
+    var worstSorted = rankedManagers.slice().sort(function(a, b) { return a.cv - b.cv || b.leads - a.leads; }).slice(0, 3);
+    var medalsBest = ["🥇", "🥈", "🥉"];
+    var medalsWorst = ["🔻", "🔸", "▫️"];
+
+    var renderRankItems = function(list, medals) {
+        if (!list.length) return "<div class='empty-note'>Недостаточно данных (нужно от 5 лидов)</div>";
+        return list.map(function(m, idx) {
+            return "<div class='rank-item'>" +
+                "<div class='rank-left'><span class='rank-medal'>" + medals[idx] + "</span><div><div class='rank-name'>" + escAttr(m.name) + "</div><div class='rank-group'>" + escAttr(m.group) + "</div></div></div>" +
+                "<div class='rank-right'><span class='rank-counts'>" + m.appt + "/" + m.leads + "</span>" + getCvHtml(m.cv, th.cvNazn) + "</div>" +
+            "</div>";
+        }).join("");
+    };
+
+    document.getElementById("mplBestList").innerHTML = renderRankItems(bestSorted, medalsBest);
+    document.getElementById("mplWorstList").innerHTML = renderRankItems(worstSorted, medalsWorst);
+
+    var countShown = filteredCount !== undefined ? filteredCount : rawMplLeadsCache.length;
+    document.getElementById("mplLeadsLogText").textContent = "✅ Строк в периоде: " + countShown + " из " + rawMplLeadsCache.length + (hasDiaCols ? " | ДВД: с датой ДИА" : ""); 
     document.getElementById("mplLeadsLoading").style.display = "none";
     document.getElementById("mplLeadsBoard").style.display = "block";
+    document.getElementById("statsBarMplLeads").style.display = "grid";
 }
 
 function toggleMplGroup(el) {
@@ -2186,7 +2867,7 @@ function exportMplLeadsExcel() {
     var aoa = [
         ["Период выгрузки:", dateRange],
         [],
-        ["Группа", "Менеджер", "Дата", "Всего лидов", "Назначено", "CV в назначение %", "Остаток в работе", "Стадии (от большего)", "Причины закрытия (от большего)"]
+        ["Группа", "Менеджер", "Дата", "Всего лидов", "Назначено ДВД", "CV в назначение %", "Остаток в работе", "Стадии (от большего)", "Причины закрытия (от большего)"]
     ];
     
     mplLeadsExportStore.forEach(function(row) {
@@ -2205,10 +2886,16 @@ function initMplLeads() {
         var isWin = document.getElementById("win1251MplLeads").checked;
         readDataFile(f, isWin).then(function(data){ 
             rawMplLeadsCache = data; 
+            populateDateInputsFromCache(data, "mplDateFrom", "mplDateTo");
             var dr = getGlobalDateRange(data, true);
-            document.getElementById("fileDateRangeMplLeads").textContent = dr ? ("Период: " + dr) : "";
+            document.getElementById("fileDateRangeMplLeads").textContent = dr ? ("Период файла: " + dr) : "";
             runMplLeadsAnalytics();
         }).catch(function(err){ showToast("Ошибка чтения: " + err.message, 'err'); }); 
+    });
+
+    document.getElementById("mplDateReset").addEventListener("click", function() {
+        populateDateInputsFromCache(rawMplLeadsCache, "mplDateFrom", "mplDateTo");
+        if (rawMplLeadsCache.length) runMplLeadsAnalytics();
     });
     
     document.getElementById("mplLeadsCalcBtn").addEventListener("click", function() {
@@ -2216,7 +2903,11 @@ function initMplLeads() {
             var f = document.getElementById("fileUploadMplLeads").files[0];
             if(f) {
                 var isWin = document.getElementById("win1251MplLeads").checked;
-                readDataFile(f, isWin).then(function(data){ rawMplLeadsCache = data; runMplLeadsAnalytics(); });
+                readDataFile(f, isWin).then(function(data){ 
+                    rawMplLeadsCache = data; 
+                    populateDateInputsFromCache(data, "mplDateFrom", "mplDateTo");
+                    runMplLeadsAnalytics(); 
+                });
             } else { showToast("Загрузите файл", 'err'); }
         } else { runMplLeadsAnalytics(); }
     }); 
@@ -2226,9 +2917,22 @@ function initMplLeads() {
     var searchInput = document.getElementById("mplLeadsManagerSearch");
     if (searchInput) {
         searchInput.addEventListener("input", function() {
-            if (rawMplLeadsCache.length > 0) renderMplLeadsView();
+            if (rawMplLeadsCache.length > 0) {
+                renderNewLeadsPanel();
+                renderMplLeadsView();
+            }
         });
     }
+
+    var nlCheck = document.getElementById("nlOnlyWorkingCheck");
+    if (nlCheck) {
+        nlCheck.addEventListener("change", function() {
+            if (rawMplLeadsCache.length > 0) renderNewLeadsPanel();
+        });
+    }
+
+    var nlCopy = document.getElementById("nlCopyBtn");
+    if (nlCopy) nlCopy.addEventListener("click", copyNewLeadsReport);
 }
 
 /* ============================================================
@@ -2265,7 +2969,7 @@ function renderTeamsAdmin() {
     var html = ""; var teamIdx = 0;
     for (var teamName in teams) {
         var employees = teams[teamName];
-        var chips = employees.map(function(emp, empIdx) { return "<span class='emp-chip'>" + emp + "<button class='emp-del' title='Удалить' data-team='" + escAttr(teamName) + "' data-idx='" + empIdx + "'>✕</button></span>"; }).join("");
+        var chips = employees.map(function(emp, empIdx) { return "<span class='emp-chip'>" + escAttr(emp) + "<button class='emp-del' title='Удалить' data-team='" + escAttr(teamName) + "' data-idx='" + empIdx + "'>✕</button></span>"; }).join("");
         html += "<div class='team-admin-card'><div class='team-admin-head'><input type='text' class='text-input team-name-input' data-old='" + escAttr(teamName) + "' value='" + escAttr(teamName) + "'><span class='team-count'>👤 " + employees.length + "</span><button class='btn-danger team-del' data-team='" + escAttr(teamName) + "'>🗑 Удалить</button></div><div class='team-admin-body'><div class='emp-chips'>" + (chips || "<span class='empty-note'>Сотрудников нет</span>") + "</div><div class='add-emp-form'><input type='text' class='text-input emp-input' placeholder='ФИО нового сотрудника' data-team='" + escAttr(teamName) + "' id='empInput_" + teamIdx + "'><button class='btn-calc emp-add' data-team='" + escAttr(teamName) + "' data-input='empInput_" + teamIdx + "'>➕ Добавить</button></div></div></div>";
         teamIdx++;
     }
@@ -2387,13 +3091,13 @@ function switchTab(targetId) {
     if (targetId === "settings") { renderThresholds(); renderTeamsAdmin(); }
     
     if (targetId === "mplLeads") {
-        document.querySelectorAll(".mpl-group").forEach(el => el.classList.remove("open"));
-        document.querySelectorAll(".mpl-mgr-container").forEach(el => {
+        document.querySelectorAll(".mpl-group").forEach(function(el){ el.classList.remove("open"); });
+        document.querySelectorAll(".mpl-mgr-container").forEach(function(el){
             el.classList.remove("open");
             var icon = el.querySelector(".expand-icon");
             if(icon) icon.textContent = "+";
         });
-        document.querySelectorAll(".mpl-date-container").forEach(el => el.classList.remove("open"));
+        document.querySelectorAll(".mpl-date-container").forEach(function(el){ el.classList.remove("open"); });
         
         var ls = document.getElementById("mplLeadsManagerSearch");
         if(ls) ls.value = "";
